@@ -1,14 +1,15 @@
 # TASKS — lst-paginas
 
 Atualizado: 2026-11-30 · Sessão/WP: cptel-aulas + 6 fichas de presença · Branch/commit: sentinela-tag-paginas
-Progresso: 80% · 0/1 WPs · próximo: reauditoria do delta (A1/A2/A3 + 1f2d1a9 CRM) e deploy-full
+Progresso: 90% · 1/2 WPs · próximo: tag cptel nas presenças; cptel-pel-pv01 (branch worktree-agent-a3025e9dfb6ba6099, 33fb7c2) aguarda short link e textos do Chefe
 Verificar: local: node --test scripts/*.test.mjs
 
 ## Objetivo
 Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-paginas`. WP atual: PV do Curso Prático Transformando Excelência em Lucro (`/p/cptel-pv01`), no ar e indexável, com todos os slugs em 200.
 
 ## Estado agora
-- NO AR (w-lst-paginas df3f6d85, 30/11, 78 slugs em 200): cptel-pv02 v2 (fotos das alunas, selo, logo Central, ícones DS v2, negrito, 'lucro é liberdade'; rollback d8ff7c74) (copy v5 literal, noindex, 13 imagens geradas, checkout cptel-tck-padrao). Rollback: e4c51236 (pv02 sem ajuste mobile); 48750166 (sem pv02). cptel-pv01 intacta; pv03 livre (404). Rollback: 6b9991b0 (antes do ingresso dourado e painel navy); 536d6e4c (pv01/02/03 antigas).
+- NO AR (w-lst-paginas 245f7f0c, 30/11, 85 slugs em 200): cptel-aulas + cptel-presenca-aula-01..06 com repasse ao CRM (auditoria LIMPO a899fb4e; rollback df3f6d85).
+- Antes: df3f6d85, 78 slugs: cptel-pv02 v2 (fotos das alunas, selo, logo Central, ícones DS v2, negrito, 'lucro é liberdade'; rollback d8ff7c74) (copy v5 literal, noindex, 13 imagens geradas, checkout cptel-tck-padrao). Rollback: e4c51236 (pv02 sem ajuste mobile); 48750166 (sem pv02). cptel-pv01 intacta; pv03 livre (404). Rollback: 6b9991b0 (antes do ingresso dourado e painel navy); 536d6e4c (pv01/02/03 antigas).
 - Auditoria: delta c949de9..HEAD (bônus, A4/A5, checkout, balde, fundo do hero, fonte, dock, depoimentos, ingresso, stack, favicon, selo) NÃO auditado; publicado antes por ordem do Chefe.
 
 ## Decisões
@@ -24,7 +25,8 @@ Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-pagi
 - WP-10 beacon A/B no ar; pel-pv01 v9 no ar (noindex).
 
 ## Em andamento
-- cptel-aulas + cptel-presenca-aula-01..06 (caa0b7c, a0f811c, 1f2d1a9 CRM): auditoria 1a325f4f NAO_LIMPO (A1 aviso cortado em 360, A2 MANUAL, A3 TASKS) em correção; depois reauditoria do delta e deploy-full. Teste E2E do CRM pós-deploy com número de teste (apagar contato = Chefe).
+- cptel-pel-pv01: cópia da pel-pv01 a R$ 2.500 / 12x R$ 249,98, checkout l.leandrostecca.com.br/cptel-pel-garantir-vaga-pv (Chefe cria); textos de Virada/quinta 23h59/bônus/fim de ano a definir (Chefe). Não publicar antes.
+- Teste E2E do CRM das presenças com número de teste (apagar contato = Chefe).
 
 ## Pendente (em ordem)
 0. Chefe: criar 6 short links `l.leandrostecca.com.br/cptel-aula0N-youtube`; colar PREVIEW_EMAILS e PROGRAMA_URL em cptel-aulas; youtubeId de cada aula só no dia.
