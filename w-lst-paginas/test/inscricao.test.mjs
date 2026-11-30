@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { buildPayload, handleInscricao } from "../src/inscricao.js";
+import { buildPayload, handleInscricao, SLUGS } from "../src/inscricao.js";
 
 const V = "col-cap01-virada", I = "col-inup-cap01-web01";
 const base = { nome: "Ana Lima", telefone: "(35) 99999-1234", params: { utm_source: "ig" } };
@@ -38,4 +38,26 @@ test("handler: 400 com error", async () => {
   const r = await handleInscricao(new Request("https://x/", { method: "POST", body: JSON.stringify({ ...base, faturamento: "zz" }) }), {}, V);
   assert.equal(r.status, 400);
   assert.equal((await r.json()).error, "faturamento");
+});
+
+test("presença CPTEL: payload e tags por aula, sem deal_stage_id", async () => {
+  for (const n of ["01", "02", "03", "04", "05", "06"]) {
+    const slug = `cptel-presenca-aula-${n}`;
+    const { payload } = await buildPayload({ ...base, email: "Ana@x.com" }, slug);
+    assert.deepEqual(payload, { phone: "+5535999991234", name: "Ana Lima", email: "ana@x.com", quiz_slug: slug, form_id: slug, tag_only: true, skip_group_alert: true, utms: { utm_source: "ig" }, event_id: eid(slug), tags: ["cptel-presenca", slug] });
+    assert.ok(!("deal_stage_id" in payload));
+    assert.ok(SLUGS.includes(slug));
+  }
+});
+
+test("presença CPTEL: e-mail obrigatório e válido", async () => {
+  const slug = "cptel-presenca-aula-03";
+  assert.equal((await buildPayload({ ...base }, slug)).error, "email");
+  assert.equal((await buildPayload({ ...base, email: "ruim" }, slug)).error, "email");
+  assert.equal((await buildPayload({ ...base, email: "a@b.com", telefone: "1" }, slug)).error, "telefone");
+});
+
+test("slug fora da lista não tem rota", () => {
+  assert.ok(!SLUGS.includes("cptel-presenca-aula-07") && !SLUGS.includes("cptel-pv01"));
+  assert.deepEqual(SLUGS.slice(0, 2), [I, V]);
 });

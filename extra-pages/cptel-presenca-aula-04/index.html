@@ -188,6 +188,13 @@
     // dados duas vezes quando a pessoa chega lá.
     try{ localStorage.setItem("cptel_lead_v1", JSON.stringify(lead)); }catch(e){}
 
+    // CRM via Worker: não bloqueia nem decide o redirecionamento (falha do CRM é silenciosa; o Worker enfileira).
+    try{
+      const params={}; new URLSearchParams(location.search).forEach((v,k)=>{params[k]=v;});
+      fetch("/p/cptel-presenca-aula-04/api/inscricao",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({nome,email,telefone:inTel.value.trim(),params})}).catch(()=>{});
+    }catch(e){}
+
     let done=false; const goOut=()=>{ if(done)return; done=true; window.location.href=destino(); };
     const safety=setTimeout(goOut,2500);
     salvar(lead).then(()=>{clearTimeout(safety);goOut();}).catch(()=>{clearTimeout(safety);goOut();});

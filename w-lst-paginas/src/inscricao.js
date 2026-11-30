@@ -5,7 +5,8 @@ const VIRADA = "col-cap01-virada";
 const DEAL_STAGE_ID = "c8ee6cd8-a35f-4c85-9258-1282cb2fcda7";
 const FAT = { ate15: "Até R$ 15 mil", "15-35": "R$ 15–35 mil", "35-70": "R$ 35–70 mil", "70mais": "Acima de R$ 70 mil" };
 const SOBRA = { nada: "Nada", ate5: "Até R$ 5 mil", mais5: "Mais de R$ 5 mil", "nao-sei": "Não sei" };
-export const SLUGS = [INUP, VIRADA];
+const PRESENCA = ["01", "02", "03", "04", "05", "06"].map((n) => `cptel-presenca-aula-${n}`);
+export const SLUGS = [INUP, VIRADA, ...PRESENCA];
 const MAX_ATTEMPTS = 50;
 const TTL = 60 * 60 * 24 * 14;
 const ORIGINS = new Set(["https://leandrostecca.com.br", "https://www.leandrostecca.com.br"]);
@@ -48,6 +49,7 @@ export async function buildPayload(body, slug) {
   if ((!virada || email) && (!/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 160)) return { error: "email" };
   if (!phone) return { error: "telefone" };
   const common = { phone, name, quiz_slug: slug, form_id: slug, tag_only: true, skip_group_alert: true, utms: cleanUtms(body.params), event_id: await eventId(slug, phone) };
+  if (PRESENCA.includes(slug)) return { payload: { ...common, email, tags: ["cptel-presenca", slug] } };
   if (!virada) return { payload: { phone, email, name, quiz_slug: slug, form_id: slug, tags: ["reforma-29-10-inscrito"], tag_only: true, deal_stage_id: DEAL_STAGE_ID, skip_group_alert: true, utms: common.utms, event_id: common.event_id } };
   if (!Object.hasOwn(FAT, fat)) return { error: "faturamento" };
   if (sobra && !Object.hasOwn(SOBRA, sobra)) return { error: "sobra" };
