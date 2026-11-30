@@ -133,6 +133,13 @@
     .locked h3{font-family:var(--ff-display);font-weight:600;margin:0;font-size:20px;color:#fff}
     .locked p{margin:0;color:#C3CFDD;font-size:14px;max-width:430px}
     .locked .when{color:var(--gold-bright);font-weight:700}
+    /* celular: aviso em fluxo, o quadro 16:9 cresce junto (aspect-ratio vira mínimo) em vez de cortar */
+    @media(max-width:560px){
+      .locked{position:relative;inset:auto;padding:20px 18px;gap:10px}
+      .locked .lk-ico{width:44px;height:44px;border-radius:12px}
+      .locked .lk-ico svg{width:22px;height:22px}
+      .locked h3{font-size:18px}
+    }
 
     .player-body{padding:22px 22px 24px}
     .plabel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
