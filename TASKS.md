@@ -1,7 +1,7 @@
 # TASKS — lst-paginas
 
 Atualizado: 2026-11-30 · Sessão/WP: cptel-aulas + 6 fichas de presença · Branch/commit: sentinela-tag-paginas
-Progresso: 80% · próximo: reauditoria do delta (A1/A2/A3 + 1f2d1a9 CRM) e deploy-full
+Progresso: 80% · 0/1 WPs · próximo: reauditoria do delta (A1/A2/A3 + 1f2d1a9 CRM) e deploy-full
 Verificar: local: node --test scripts/*.test.mjs
 
 ## Objetivo
