@@ -1,14 +1,14 @@
 # TASKS — lst-paginas
 
-Atualizado: 2026-11-27 · Sessão/WP: cptel-pv01 ajustes visuais · Branch/commit: sentinela-tag-paginas
-Progresso: 100% · 2/2 WPs · próximo: auditoria do delta c949de9..HEAD (gate pre-auditoria.sh --base c949de9)
+Atualizado: 2026-11-30 · Sessão/WP: cptel-pv02 (copy v5, briefing Diego) · Branch/commit: sentinela-tag-paginas
+Progresso: 100% · próximo: auditoria de fechamento da pv02 (cbda3f6) + delta c949de9 da pv01
 Verificar: local: node --test scripts/*.test.mjs
 
 ## Objetivo
 Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-paginas`. WP atual: PV do Curso Prático Transformando Excelência em Lucro (`/p/cptel-pv01`), no ar e indexável, com todos os slugs em 200.
 
 ## Estado agora
-- NO AR (w-lst-paginas 48750166, 27/11, 77 slugs em 200): cptel-pv01 = antiga pv03 (DS v2, indexável); pv02 e pv03 apagadas por ordem do Chefe (404, livres para variações). Rollback: 6b9991b0 (antes do ingresso dourado e painel navy); 536d6e4c (pv01/02/03 antigas).
+- NO AR (w-lst-paginas e4c51236, 30/11, 78 slugs em 200): cptel-pv02 nova (copy v5 literal, noindex, 13 imagens geradas, checkout cptel-tck-padrao). Rollback: 48750166 (27/11, sem pv02). cptel-pv01 intacta; pv03 livre (404). Rollback: 6b9991b0 (antes do ingresso dourado e painel navy); 536d6e4c (pv01/02/03 antigas).
 - Auditoria: delta c949de9..HEAD (bônus, A4/A5, checkout, balde, fundo do hero, fonte, dock, depoimentos, ingresso, stack, favicon, selo) NÃO auditado; publicado antes por ordem do Chefe.
 
 ## Decisões
@@ -20,14 +20,14 @@ Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-pagi
 
 ## Feito
 - cptel-pv01 auditada (LIMPO) e publicada 25/11; rollback alvo 90ae32d2.
-- cptel-pv02 construída e revisada em 390/1440 px.
+- cptel-pv02 publicada 30/11: copy-check `node scripts/cptel-pv02-copy-check.mjs` (151 linhas, 0 ausentes, controle negativo ok); revisada em 390/1440.
 - WP-10 beacon A/B no ar; pel-pv01 v9 no ar (noindex).
 
 ## Em andamento
 
 ## Pendente (em ordem)
 1. cptel-pv01/02/03: FAQ completa (Chefe).
-2. Variações novas podem usar /p/cptel-pv02 e /p/cptel-pv03 (Chefe, 26/11).
+2. cptel-pv02 (dono): fotos/vídeos de Elisa, Andrea, Fabiana, Nadja (hoje iniciais); logo negativo; tela da Central; termos/privacidade; horário do domingo; og.jpg sem logo; 78% a confirmar; tirar noindex.
 3. pel-pv01: autorização dos alunos, contrato da garantia, valores do stack (inventados), direitos de prints de terceiros; tirar noindex só depois — Chefe.
 4. col-pvia-frufru03: bloco "Dúvidas?", bio do Leandro — Chefe.
 5. Visual: rótulo dourado "BÔNUS DO LOTE 02" e `.selo span` no couro abaixo de AA (2,4–4,0); hero-cena retrato ampliado ~2x em 2140px e og:image retrato (pedir corte paisagem ~2400px).
