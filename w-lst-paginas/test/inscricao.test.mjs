@@ -44,7 +44,7 @@ test("presença CPTEL: payload e tags por aula, sem deal_stage_id", async () => 
   for (const n of ["01", "02", "03", "04", "05", "06"]) {
     const slug = `cptel-presenca-aula-${n}`;
     const { payload } = await buildPayload({ ...base, email: "Ana@x.com" }, slug);
-    assert.deepEqual(payload, { phone: "+5535999991234", name: "Ana Lima", email: "ana@x.com", quiz_slug: slug, form_id: slug, tag_only: true, skip_group_alert: true, utms: { utm_source: "ig" }, event_id: eid(slug), tags: ["cptel-presenca", slug] });
+    assert.deepEqual(payload, { phone: "+5535999991234", name: "Ana Lima", email: "ana@x.com", quiz_slug: slug, form_id: slug, tag_only: true, skip_group_alert: true, utms: { utm_source: "ig" }, event_id: eid(slug), tags: ["cptel", "cptel-presenca", slug] });
     assert.ok(!("deal_stage_id" in payload));
     assert.ok(SLUGS.includes(slug));
   }

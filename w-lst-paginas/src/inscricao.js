@@ -49,7 +49,7 @@ export async function buildPayload(body, slug) {
   if ((!virada || email) && (!/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 160)) return { error: "email" };
   if (!phone) return { error: "telefone" };
   const common = { phone, name, quiz_slug: slug, form_id: slug, tag_only: true, skip_group_alert: true, utms: cleanUtms(body.params), event_id: await eventId(slug, phone) };
-  if (PRESENCA.includes(slug)) return { payload: { ...common, email, tags: ["cptel-presenca", slug] } };
+  if (PRESENCA.includes(slug)) return { payload: { ...common, email, tags: ["cptel", "cptel-presenca", slug] } };
   if (!virada) return { payload: { phone, email, name, quiz_slug: slug, form_id: slug, tags: ["reforma-29-10-inscrito"], tag_only: true, deal_stage_id: DEAL_STAGE_ID, skip_group_alert: true, utms: common.utms, event_id: common.event_id } };
   if (!Object.hasOwn(FAT, fat)) return { error: "faturamento" };
   if (sobra && !Object.hasOwn(SOBRA, sobra)) return { error: "sobra" };
