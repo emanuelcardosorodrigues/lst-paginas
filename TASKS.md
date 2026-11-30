@@ -1,7 +1,7 @@
 # TASKS — lst-paginas
 
 Atualizado: 2026-11-30 · Sessão/WP: cptel-aulas + 6 fichas de presença · Branch/commit: sentinela-tag-paginas
-Progresso: 100% · 1/1 WPs · próximo: auditoria do delta c949de9 da pv01
+Progresso: 80% · próximo: reauditoria do delta (A1/A2/A3 + 1f2d1a9 CRM) e deploy-full
 Verificar: local: node --test scripts/*.test.mjs
 
 ## Objetivo
@@ -24,7 +24,7 @@ Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-pagi
 - WP-10 beacon A/B no ar; pel-pv01 v9 no ar (noindex).
 
 ## Em andamento
-- cptel-aulas + cptel-presenca-aula-01..06 (commits caa0b7c, 3ddb733): auditoria de fechamento e deploy-full.
+- cptel-aulas + cptel-presenca-aula-01..06 (caa0b7c, a0f811c, 1f2d1a9 CRM): auditoria 1a325f4f NAO_LIMPO (A1 aviso cortado em 360, A2 MANUAL, A3 TASKS) em correção; depois reauditoria do delta e deploy-full. Teste E2E do CRM pós-deploy com número de teste (apagar contato = Chefe).
 
 ## Pendente (em ordem)
 0. Chefe: criar 6 short links `l.leandrostecca.com.br/cptel-aula0N-youtube`; colar PREVIEW_EMAILS e PROGRAMA_URL em cptel-aulas; youtubeId de cada aula só no dia.
