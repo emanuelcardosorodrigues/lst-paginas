@@ -27,7 +27,7 @@ Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-pagi
 
 ## Pendente (em ordem)
 1. cptel-pv01/02/03: FAQ completa (Chefe).
-2. cptel-pv02 (dono): fotos/vídeos de Elisa, Andrea, Fabiana, Nadja (hoje iniciais); logo negativo; tela da Central; termos/privacidade; horário do domingo; og.jpg sem logo; 78% a confirmar; tirar noindex.
+2. cptel-pv02 (dono): fotos/vídeos de Elisa, Andrea, Fabiana, Nadja (hoje iniciais); logo negativo; tela da Central; termos/privacidade; horário do domingo; og.jpg sem logo; 78% a confirmar; tirar noindex. Auditoria 30/11 (baixo, abertos): logo 157 KB, bonus-* sem desfoque, HTML/a11y (seal no ul, eyebrow h2), sem srcset, dobra 10 com fotos da PV01.
 3. pel-pv01: autorização dos alunos, contrato da garantia, valores do stack (inventados), direitos de prints de terceiros; tirar noindex só depois — Chefe.
 4. col-pvia-frufru03: bloco "Dúvidas?", bio do Leandro — Chefe.
 5. Visual: rótulo dourado "BÔNUS DO LOTE 02" e `.selo span` no couro abaixo de AA (2,4–4,0); hero-cena retrato ampliado ~2x em 2140px e og:image retrato (pedir corte paisagem ~2400px).
