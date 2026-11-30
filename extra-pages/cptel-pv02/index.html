@@ -296,6 +296,30 @@ footer .fr-f{font:600 18px/1.3 var(--serif);color:#fff;font-optical-sizing:none;
 footer a{color:var(--gold2)}
 .desk{display:none}
 @media(max-width:355px){.wrap{width:calc(100% - 32px)}.btn{font-size:13px;letter-spacing:.04em}h1{font-size:26px}.por b{font-size:64px}.tool{flex-basis:70%}}
+/* ---------- mobile: 1a dobra inteira sem rolar ---------- */
+@media(max-width:1023px){
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center}
+.hero-img{position:absolute;inset:0;height:auto}
+.hero-img img{object-position:50% 60%}
+.hero-img::after{background:linear-gradient(180deg,rgba(7,29,51,.9) 0,rgba(7,29,51,.88) 100%)}
+.plate{top:12px;left:16px;padding:3px 8px}
+.plate img{width:60px;height:42px}
+.hero-in{position:relative;z-index:2;width:calc(100% - 32px);padding:68px 0 14px}
+.hero .eyebrow{font-size:12px;letter-spacing:.1em;margin-bottom:8px}
+h1{font-size:23px;line-height:1.14}
+.sub{margin-top:10px;font-size:13px;line-height:1.35}
+.checks{gap:8px;margin:12px 0 14px}
+.checks li{grid-template-columns:18px 1fr;gap:8px;font-size:13px;line-height:1.35}
+.checks .ic{width:18px;height:18px;margin-top:0}
+.btn{min-height:46px;padding:10px 14px;font-size:14px}
+.lote{margin-top:10px}
+.lote-t{margin-bottom:6px}
+.trk{height:8px}
+.dateline{margin-top:10px;font-size:12.5px;line-height:1.3;grid-template-columns:16px 1fr;gap:6px}
+.dateline .ic{width:16px;height:16px}
+.sig{position:absolute;top:12px;right:16px;margin:0;padding:0;border:0;gap:8px;font-size:12px}
+.sig img{width:44px;height:44px}
+}
 /* ---------- desktop ---------- */
 @media(min-width:1024px){
 body{font-size:17px;line-height:1.55}
