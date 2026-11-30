@@ -14,6 +14,8 @@ const blocks = [...fs.readFileSync(BRIEF, "utf8").matchAll(/^```text\n([\s\S]*?)
 let total = 0; const missing = [];
 for (const b of blocks) for (let line of b.split("\n")) {
   line = line.trim();
+  // Chefe, 30/11: "Lucro é liberdade", não sanidade
+  line = line.replace("lucro é sanidade", "lucro é liberdade");
   if (!line || /^\[\d+ª DOBRA\]/.test(line) || /^\[RODAPÉ\]/.test(line) || /^Layout:/.test(line) || /^Links:/.test(line)
     || /^Lote 2 \/ \[barra/.test(line) || /^\[barra de progresso/.test(line)) continue;
   line = line.replace(/^\[Botão\]\s*(.*?)\s*\(leva para[^)]*\)\s*$/, "$1").replace(/^#{1,2}\s+/, "").replace(/^[*▸・❌✅]\s*/, "").replace(/\*\*/g, "");
