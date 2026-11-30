@@ -1,7 +1,7 @@
 # TASKS — lst-paginas
 
 Atualizado: 2026-11-30 · Sessão/WP: cptel-pv02 (copy v5, briefing Diego) · Branch/commit: sentinela-tag-paginas
-Progresso: 100% · próximo: auditoria de fechamento da pv02 (cbda3f6) + delta c949de9 da pv01
+Progresso: 100% · 1/1 WPs · próximo: auditoria de fechamento da pv02 (cbda3f6) + delta c949de9 da pv01
 Verificar: local: node --test scripts/*.test.mjs
 
 ## Objetivo
