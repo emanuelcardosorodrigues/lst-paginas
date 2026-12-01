@@ -1,7 +1,7 @@
 # TASKS — lst-paginas
 
 Atualizado: 2026-12-01 · Sessão/WP: cptel-pv03 ingresso · Branch/commit: sentinela-tag-paginas
-Progresso: 90% · 3/4 WPs · próximo: reauditoria do delta 3ce8fa1c..HEAD (correções fontes A1–A3 e pv03 A1/A3/A4); Chefe decide negritos extras
+Progresso: 100% · 4/4 WPs · próximo: Chefe decide negritos extras da pv03 (56 <strong>, 10 do briefing); t.js 404 em 9 páginas
 Verificar: local: node --test scripts/*.test.mjs
 
 ## Objetivo
@@ -31,7 +31,7 @@ Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-pagi
 - CRM das presenças: tags `cptel, cptel-presenca, <slug>` (6471fd8) no ar desde o deploy a4372a5e. Ficha PEL (/q, w-quiz-tool) provada no CRM em 01/12 pelo Chefe; presença ainda sem envio real de teste. Contato do Chefe ficou com tags de teste (PEL, cptel, q/cptel-pel-ficha-de-interesse) — Chefe remove.
 
 ## Pendente (em ordem)
-00. Auditoria fontes (Opus, 01/12, NAO_LIMPO sobre 5888bae): A1 médio — 30 woff2 em 404 (fonts.css de plo-pv01*/plo-up01/plo-dw01 e col-web01 sem prefixo /p/; prefixar e travar no build woff2 inexistente); A2 médio — vTurb smartplayer.js injeta Google Fonts em runtime (19 páginas; neutralizar ou registrar exceção no MANUAL); A3 baixo — controle negativo do build precisa de fixture com link injetado; A4 = este TASKS (corrigido). A1-A3 CORRIGIDOS em 01/12 (commits na branch, sem deploy): fonts.css relativo + trava woff2 no build; guard vTurb provado em Chromium; fixture da trava do dist. Pendente: reauditoria do delta. Delta db2c9b74 (9 ajustes pv03) não auditado.
+00. Auditorias 01/12: fontes NAO_LIMPO (5888bae) e pv03 NAO_LIMPO (3ce8fa1c) → correções no ar e0d2e5b5 → reauditoria do delta LIMPO (5a0e891, ciclo 1; 194 woff2 em 200, guard vTurb provado em 7 páginas). Aberto p/ Chefe: manter os 46 negritos extras da pv03 ou deixar só os 10 do briefing. Fora do delta: `t.js` 404 em col-pvia01, dpl-pv02, lps-pv01, lps-pvia02, pda-pv01, plo-pv01* (9 páginas).
 0. Chefe: criar short links `cptel-aula01..06-youtube`, `cptel-pel-garantir-vaga-pv` e `cptel-grupo-ficha` (fim da ficha /q/cptel-pel); apagar perfis Chromium `~/snap/chromium/common/{cptel-*,aud-pel-*}`; colar PREVIEW_EMAILS e PROGRAMA_URL em cptel-aulas; youtubeId de cada aula só no dia.
 1. cptel-pv01/02: FAQ completa (Chefe).
 2. cptel-pv02 (dono): vídeos de Elisa, Andrea, Fabiana, Nadja; logo negativo; tela da Central; termos/privacidade; horário do domingo; og.jpg sem logo; 78% a confirmar; tirar noindex. Auditoria 30/11 (baixo, abertos): logo 157 KB, bonus-* sem desfoque, HTML/a11y (eyebrow h2); auditoria v2 LIMPO 30/11, baixos: negrito em 5 textos de 2 linhas, linha 560 sem negrito em 360px, selo diz "RISCO ZERO" (Chefe confirma), sem srcset, dobra 10 com fotos da PV01.
