@@ -60,7 +60,7 @@ for (const h of htmls) {
 if (bad.length) { console.error("ABORTADO: " + (MODO === "sem" ? "GTM restante ou tag != 1: " : "tag Sentinela fora do esperado: ") + bad.join("; ")); process.exit(1); }
 const slugs = fs.readdirSync(dist).filter((n) => fs.existsSync(path.join(dist, n, "index.html")));
 fs.writeFileSync(path.join(root, "slugs-todos.list"), slugs.sort().join("\n") + "\n");
-const sck = fs.readdirSync(extra).sort();
+const sck = fs.readdirSync(extra).filter((s) => !s.startsWith("_")).sort(); // _fonts etc. = recursos compartilhados, não páginas
 fs.writeFileSync(path.join(root, "w-lst-paginas/src/sck-slugs.js"),
   `// Gerado por scripts/build-full-dist.mjs (slugs de extra-pages/). Não editar.\nexport const SCK_FIX_SLUGS = new Set(${JSON.stringify(sck)});\n`);
 console.log(`dist completo: ${slugs.length} páginas`);

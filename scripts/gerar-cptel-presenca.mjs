@@ -10,7 +10,7 @@ const AULAS = [
   ["QUA · 13/01 · 20h", "O acordo simples que faz o seu Dentista Parceiro te dar mais lucro e ainda te agradecer por isso"],
   ["QUI · 14/01 · 20h", "A estratégia incomum de fazer o WhatsApp gerar R$ 100K por mês sem gastar com marketing e sem ter problemas com o CRO"],
   ["SEX · 15/01 · 20h", "O mecanismo tímido que lota a sua agenda de pacientes que PAGAM pela sua EXCELÊNCIA"],
-  ["DOM · 17/01 · 19h30", "Implementando a estratégia que pequenas clínicas utilizam para ter um ticket médio de R$ 28.000 com fidelização de 70% nos primeiros anos"],
+  ["DOM · 17/01 · 20h", "Implementando a estratégia que pequenas clínicas utilizam para ter um ticket médio de R$ 28.000 com fidelização de 70% nos primeiros anos"],
 ];
 
 const TPL = String.raw`<!doctype html>
@@ -27,9 +27,7 @@ const TPL = String.raw`<!doctype html>
   <script>
     window.__pageSlug="cptel-presenca-aula-{{NN}}"; window.__cfg={consentBypass:true,workerRedirectPrefix:"/r/",externalCheckoutHosts:["l.leandrostecca.com.br","pay.hotmart.com"]}; window.__pending=window.__pending||[]; window.__pendingPush=function(p){try{window.__pending.push(p)}catch(e){}}; document.documentElement.className="js";
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="../_fonts/bodoni-moda.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="../_fonts/inter-400.woff2" crossorigin><style>@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 700;font-display:swap;src:url(../_fonts/bodoni-moda.woff2) format('woff2')}@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400 700;font-display:swap;src:url(../_fonts/bodoni-moda-italic.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(../_fonts/inter-400.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(../_fonts/inter-500.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(../_fonts/inter-600.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(../_fonts/inter-700.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:swap;src:url(../_fonts/inter-800.woff2) format('woff2')}</style>
   <style>
     :root{
       --bg:#F8F8F6;--ink:#101D2C;--navy:#071D33;--muted:#536273;--border:#DBE2EA;
