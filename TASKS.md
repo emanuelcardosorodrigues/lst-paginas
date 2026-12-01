@@ -1,7 +1,7 @@
 # TASKS — lst-paginas
 
 Atualizado: 2026-12-01 · Sessão/WP: cptel-pv03 ingresso · Branch/commit: sentinela-tag-paginas
-Progresso: 90% · próximo: auditoria da pv03 (delta 6471fd8..HEAD); confirmar domingo 20h × 19h30 da grade; foto de imprensa (Leandro); fontes woff2 locais
+Progresso: 90% · 1/2 WPs · próximo: auditoria da pv03 (delta 6471fd8..HEAD); confirmar domingo 20h × 19h30 da grade; foto de imprensa (Leandro); fontes woff2 locais
 Verificar: local: node --test scripts/*.test.mjs
 
 ## Objetivo
