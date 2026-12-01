@@ -1,6 +1,6 @@
 # TASKS — lst-paginas
 
-Atualizado: 2026-12-01 · Sessão/WP: cptel-pv03 ingresso · Branch/commit: sentinela-tag-paginas
+Atualizado: 2026-12-01 · Sessão/WP: cptel-pel-pv01 publicada · Branch/commit: sentinela-tag-paginas
 Progresso: 100% · 4/4 WPs · próximo: Chefe decide negritos extras da pv03 (56 <strong>, 10 do briefing); t.js 404 em 9 páginas
 Verificar: local: node --test scripts/*.test.mjs
 
@@ -8,7 +8,8 @@ Verificar: local: node --test scripts/*.test.mjs
 Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-paginas`. WP atual: PV do Curso Prático Transformando Excelência em Lucro (`/p/cptel-pv01`), no ar e indexável, com todos os slugs em 200.
 
 ## Estado agora
-- NO AR (w-lst-paginas fbaf81c8, 01/12): guard vTurb removido (exceção do Chefe: player pode puxar a fonte dele); rollback e0d2e5b5.
+- NO AR (w-lst-paginas fef30a2e, 01/12): cptel-pel-pv01 publicada (87 slugs; deploy-full espera 60s antes do smoke, slug novo caía por 404 em cache); rollback fbaf81c8.
+- Antes (fbaf81c8, 01/12): guard vTurb removido (exceção do Chefe: player pode puxar a fonte dele); rollback e0d2e5b5.
 - Antes (e0d2e5b5, 01/12): correções da auditoria — woff2 relativos + trava woff2-existe (198 woff2 em 200), guard do vTurb contra Google Fonts em runtime (19 páginas), .fin strong legível; rollback db2c9b74.
 - Antes (db2c9b74, 01/12): pv03 com 9 ajustes do Chefe (depoimentos no vão, desejos e stack em cartões, fotos dos cases, Elisa alinhada, sem cronômetro, ingresso no stack, números em ouro, 56 <strong> (10 do briefing + frases-chave); negrito no claro #8A5F00 por contraste — Chefe pode pedir Ouro puro); rollback 77dd5225.
 - Antes (w-lst-paginas 77dd5225, 01/12, zero Google Fonts nas 86 páginas (woff2 em /p/_fonts, trava no build) + domingo 20h; rollback 31d28287 → 6aecb2c0; antes 9230a7a9 auditoria LIMPO; antes a4372a5e, 86 slugs em 200): cptel-pv03 ingresso (15 blocos, noindex, checkout cptel-tck-padrao, replay A, domingo 20h; copy-check `node scripts/cptel-pv03-copy-check.mjs` 0 ausentes); rollback 245f7f0c. Antes: cptel-aulas + presenças (auditoria LIMPO a899fb4e).
