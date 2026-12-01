@@ -17,7 +17,7 @@ Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-pagi
 - Um Worker só para `/p/*`; página nova = `extra-pages/<slug>/` + deploy-full (Chefe).
 - GTM fora (11/11, Chefe); pixel Meta só via Sentinela, `meta_mirror_browser=true`.
 - cptel-pv01: indexável; sem vídeo; CTAs acima do preço → `#oferta`, do preço para baixo → checkout (link virá do Chefe) (Chefe, 25/11).
-- cptel-pv03: nova ID (DS v2); 4 entregáveis do protótipo mantidos (R$28 mil, sem custo); 78% mantido; texto das demais seções = pv02 (Chefe, 26/11).
+- cptel-pv03 (01/12, Chefe): ingresso 15 blocos do briefing 00-briefing-pagina-ingresso-cptel; checkout /r/check/cptel-tck-padrao; gravação versão A; domingo 20h; slug pv03 reaproveitado; cases e Fabiana autorizados.
 
 ## Feito
 - cptel-pv01 auditada (LIMPO) e publicada 25/11; rollback alvo 90ae32d2.
@@ -30,7 +30,7 @@ Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-pagi
 
 ## Pendente (em ordem)
 0. Chefe: criar 6 short links `l.leandrostecca.com.br/cptel-aula0N-youtube`; colar PREVIEW_EMAILS e PROGRAMA_URL em cptel-aulas; youtubeId de cada aula só no dia.
-1. cptel-pv01/02/03: FAQ completa (Chefe).
+1. cptel-pv01/02: FAQ completa (Chefe).
 2. cptel-pv02 (dono): vídeos de Elisa, Andrea, Fabiana, Nadja; logo negativo; tela da Central; termos/privacidade; horário do domingo; og.jpg sem logo; 78% a confirmar; tirar noindex. Auditoria 30/11 (baixo, abertos): logo 157 KB, bonus-* sem desfoque, HTML/a11y (eyebrow h2); auditoria v2 LIMPO 30/11, baixos: negrito em 5 textos de 2 linhas, linha 560 sem negrito em 360px, selo diz "RISCO ZERO" (Chefe confirma), sem srcset, dobra 10 com fotos da PV01.
 3. pel-pv01: autorização dos alunos, contrato da garantia, valores do stack (inventados), direitos de prints de terceiros; tirar noindex só depois — Chefe.
 4. col-pvia-frufru03: bloco "Dúvidas?", bio do Leandro — Chefe.
