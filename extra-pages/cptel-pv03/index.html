@@ -113,6 +113,7 @@ h1 .hl{color:var(--ouro2)}
 /* cases */
 .cases{display:grid;gap:18px;margin-top:30px}
 .case{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px 22px}
+.cf{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:3px solid var(--ouro);margin-bottom:14px}
 .cn{font:400 14.5px/1.45 var(--sans);color:rgba(255,255,255,.72)}
 .cn .nm{font:600 23px/1.2 var(--serif);font-variation-settings:"opsz" 11;color:#fff}
 .fat{margin-top:14px;font:500 15px/1.4 var(--sans);color:rgba(255,255,255,.72)}
@@ -411,13 +412,16 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <div class="wrap">
 <h2 class="rv" style="text-align:center">Antes de qualquer cadeira nova, eles abriram a conta</h2>
 <div class="cases">
-<article class="case rv"><p class="cn"><span class="nm">Dr. José Ronaldo</span> · São José do Rio Pardo, SP · 3 consultórios</p>
+<article class="case rv"><img class="cf" src="images/case-jose-ronaldo.webp" alt="Dr. José Ronaldo" width="84" height="84" loading="lazy">
+<p class="cn"><span class="nm">Dr. José Ronaldo</span> · São José do Rio Pardo, SP · 3 consultórios</p>
 <p class="fat">Faturamento de R$ 100.000 para R$ 110.000 por mês</p>
 <p class="lu">Lucro de R$ 4.000 para <span class="big">R$ 22.000</span> por mês</p></article>
-<article class="case rv" style="--d:.1s"><p class="cn"><span class="nm">Dra. Maria Emília</span> · São João Nepomuceno, MG, cidade de 26 mil habitantes · 2 consultórios</p>
+<article class="case rv" style="--d:.1s"><img class="cf" src="images/case-maria-emilia.webp" alt="Dra. Maria Emília" width="84" height="84" loading="lazy">
+<p class="cn"><span class="nm">Dra. Maria Emília</span> · São João Nepomuceno, MG, cidade de 26 mil habitantes · 2 consultórios</p>
 <p class="fat">Faturamento de R$ 60.000 para R$ 70.000 por mês</p>
 <p class="lu">Lucro de R$ 6.000 para <span class="big">R$ 16.000</span> por mês</p></article>
-<article class="case rv" style="--d:.2s"><p class="cn"><span class="nm">Dra. Ana Beatriz</span> · Juiz de Fora, MG · 1 cadeira</p>
+<article class="case rv" style="--d:.2s"><img class="cf" src="images/case-ana-beatriz.webp" alt="Dra. Ana Beatriz" width="84" height="84" loading="lazy">
+<p class="cn"><span class="nm">Dra. Ana Beatriz</span> · Juiz de Fora, MG · 1 cadeira</p>
 <p class="fat">Faturamento de R$ 30.000 para R$ 45.000 por mês</p>
 <p class="lu">Lucro de R$ 7.000 para <span class="big">R$ 13.000</span> por mês</p></article>
 </div>
