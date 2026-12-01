@@ -20,7 +20,7 @@ const SKIP = [/^## 2\. /, /^###/, /^---$/, /^Logo pequeno/, /^Versão reprise/, 
   /^A DEFINIR/, /^A CONFIRMAR/, /^\[FOTO REAL\]/, /^\[PRINT REAL\](?! ou)(?!.*Legenda: )/, /^\[PRINT REAL\] Legenda descritiva/, /^\[PROVA/, /^\[Contagem/,
   /^Subtítulo, finalista/, /^Título:/, /^Linha da gravação/, /^Versão A, /, /^Versão B[,:]/, /^🎥 Gravação: ver/, /^🎥 Feito para/,
   /^Palavra do Leandro \(/, /^Galeria/, /^- /, /^✔ Bônus do lote 2/, /^No checkout, você pode incluir/, /^Pagamento:/, /^\(DECISÃO/,
-  /^Quatro números grandes/, /^Rodapé:/, /^Contagem regressiva/];
+  /^Quatro números grandes/, /^Rodapé:/, /^Contagem regressiva/, /^Contagem: /]; // Chefe, 01/12: cronômetro removido da página, a linha da contagem sai da conferência
 let total = 0, skipNext = false; const missing = [];
 for (let line of sec.split("\n")) {
   line = line.trim();

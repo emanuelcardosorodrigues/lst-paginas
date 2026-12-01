@@ -57,14 +57,6 @@ strong{font-weight:700}
 .btn-wrap .btn{max-width:440px}
 .plate{display:inline-flex;background:var(--porc);border-radius:8px;padding:6px 10px}
 .plate img{width:64px;height:45px}
-/* contagem */
-.cdw{display:none}.js .cdw{display:block}
-.cdw.done{display:none!important}
-.cdl{font:500 12px/1.3 var(--sans);color:rgba(255,255,255,.85);margin-bottom:6px}
-.cd{display:flex;gap:6px}
-.cd div{background:rgba(255,255,255,.07);border:1px solid rgba(255,212,92,.35);border-radius:8px;min-width:50px;padding:6px 4px 5px;text-align:center}
-.cd b{display:block;font:800 22px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--ouro2)}
-.cd small{display:block;font:600 9px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:3px}
 /* hero */
 .hero{padding:12px 0 22px;overflow:hidden;isolation:isolate}
 .hero .wrap{display:flex;flex-direction:column}
@@ -162,11 +154,6 @@ h1 .hl{color:var(--ouro2)}
 .inc{font:700 13px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--cinza);margin-bottom:6px}
 .inc-l li{display:flex;gap:12px;padding:9px 0;align-items:flex-start;font-size:15.5px}
 .inc-l .ic{width:22px;height:22px;color:var(--ouro);margin-top:1px}
-.card .cdw{margin:18px 0 6px}
-.card .cdl{display:none}
-.card .cd{justify-content:center}
-.card .cd div{background:var(--abissal);border-color:var(--abissal)}
-.card .cd b{font-size:24px}
 .pre{text-align:center;margin-top:12px}
 .de{color:var(--cinza);font-size:17px}
 .de del{text-decoration-thickness:2px}
@@ -224,8 +211,6 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
  .htop{gap:28px;margin-bottom:26px}
  .plate img{width:102px;height:72px}
  .plate{padding:6px 12px}
- .cdl{font-size:15px;margin-bottom:8px}
- .cd{gap:10px}.cd div{min-width:78px;padding:10px 6px 8px}.cd b{font-size:34px}.cd small{font-size:11px}
  .selo{font-size:13px;padding:6px 16px}
  .evento{font-size:28px;margin:14px 0 20px}
  h1{font-size:46px;line-height:1.08}
@@ -282,7 +267,7 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
  .faq summary{font-size:18px}
 }
 @media (min-width:1100px){.nums{grid-template-columns:repeat(4,1fr);gap:28px}}
-@media (max-width:359px){.nums b{font-size:23px}.cd div{min-width:44px}.cd b{font-size:19px}h1{font-size:26px}}
+@media (max-width:359px){.nums b{font-size:23px}h1{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1!important;transform:none!important}}
 </style>
 </head>
@@ -303,8 +288,6 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <div class="wrap"><div class="hmain">
 <div class="htop">
 <span class="plate"><img src="images/logo-cptel.webp" alt="Logo do Curso Prático Transformando Excelência em Lucro" width="340" height="240" fetchpriority="high"></span>
-<div class="cdw" data-cdw><p class="cdl">A primeira aula começa em</p>
-<div class="cd" data-cd role="timer" aria-label="Contagem regressiva para a primeira aula"><div><b data-u="d">00</b><small>dias</small></div><div><b data-u="h">00</b><small>horas</small></div><div><b data-u="m">00</b><small>min</small></div><div><b data-u="s">00</b><small>seg</small></div></div></div>
 </div>
 <div class="hphoto"><img src="images/leandro-retrato.webp" alt="Dr. Leandro Stecca, de blazer azul, sorrindo diante da parede da Simpla Odontologia" width="1000" height="1500" fetchpriority="high"></div>
 <p class="selo">Online e ao vivo · 6 aulas</p>
@@ -515,7 +498,6 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <li><svg class="ic"><use href="#i-ck"/></svg><span>Grupo de WhatsApp do evento, com os avisos e os links das aulas</span></li>
 <li><svg class="ic"><use href="#i-ck"/></svg><span>Perdeu uma aula? O replay fica no ar até as 18h de domingo.</span></li>
 </ul>
-<div class="cdw" data-cdw><div class="cd" data-cd role="timer" aria-label="Contagem regressiva para a primeira aula"><div><b data-u="d">00</b><small>dias</small></div><div><b data-u="h">00</b><small>horas</small></div><div><b data-u="m">00</b><small>min</small></div><div><b data-u="s">00</b><small>seg</small></div></div></div>
 <div class="pre"><p class="de">De <del>R$ 697</del></p>
 <p class="por"><span>Por</span> <b>R$ 62</b></p></div>
 <a class="btn" href="https://leandrostecca.com.br/r/check/cptel-tck-padrao" data-gtm-id="cta-b11-checkout">QUERO MEU INGRESSO POR R$&nbsp;62</a>
@@ -587,14 +569,6 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 (function(){
 var CHECK="https://leandrostecca.com.br/r/check/cptel-tck-padrao";
 var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
-/* contagem: alvo absoluto, um componente, some ao zerar e nao recomeca */
-var T=Date.parse("2027-01-11T20:00:00-03:00"),cds=[].slice.call(document.querySelectorAll("[data-cdw]"));
-function p(n){return n<10?"0"+n:""+n}
-function tick(){var d=T-Date.now();
- if(d<=0){cds.forEach(function(c){c.classList.add("done")});return false}
- var s=Math.floor(d/1000),v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
- cds.forEach(function(c){for(var k in v){var e=c.querySelector('[data-u="'+k+'"]');if(e)e.textContent=p(v[k])}});return true}
-if(tick()){var iv=setInterval(function(){if(!tick())clearInterval(iv)},1000)}
 /* revelar e contar numeros */
 var rv=[].slice.call(document.querySelectorAll(".rv")),nums=[].slice.call(document.querySelectorAll("[data-count]"));
 function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
