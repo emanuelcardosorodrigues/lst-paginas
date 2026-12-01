@@ -12,6 +12,7 @@ set -a; . "${CF_DEPLOY_VAULT:-$HOME/.config/apolo/cf-deploy-tokens.env}"; set +a
 export CLOUDFLARE_API_TOKEN="${CF_DEPLOY_LST:?CF_DEPLOY_LST ausente no cofre}"
 O=https://leandrostecca.com.br
 node --test test/barra-final.test.mjs >/dev/null || { echo "ABORTADO: teste de barra final/query falhou"; exit 1; }
+node --test ../scripts/sem-google-fonts.test.mjs >/dev/null || { echo "ABORTADO: Google Fonts proibido (scripts/sem-google-fonts.test.mjs)"; exit 1; }
 flock /tmp/orca-build.lock node ../scripts/build-full-dist.mjs | tail -1
 # Inventário: tudo que o extras serve + tudo que está no ar hoje precisa estar no dist.
 miss=0

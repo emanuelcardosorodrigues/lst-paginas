@@ -14,6 +14,7 @@ Visão geral (rotas, Workers, deploy): `docs/ESTRUTURA-PAGINAS-CLOUDFLARE.md`.
 - Botões acima do preço levam para `#oferta`; do preço para baixo, os botões têm `data-checkout` e recebem `CHECKOUT_URL` (variável no fim do HTML).
 - Placeholders entre colchetes (`[LINK-CHECKOUT]`, `[PRINT 01]`) até o dado real chegar.
 - Indexação: `robots` no head (`index,follow` só quando o Chefe pede; padrão `noindex`).
+- Google Fonts proibido; fontes woff2 em extra-pages/<slug>/fonts; trava scripts/sem-google-fonts.test.mjs no deploy-full (lista de legados só encolhe).
 
 ## Páginas
 - `cptel-pv01`: Curso Prático Transformando Excelência em Lucro (R$ 62, lote 02), ID nova (Design System v2, tema claro). Indexável. Em 26/11 recebeu o conteúdo da antiga pv03; pv02 e pv03 apagadas (ordem do Chefe), endereços livres para variações novas. Ver `docs/ai/cptel.md`.
