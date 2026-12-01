@@ -168,7 +168,8 @@ h1 .hl{color:var(--ouro2)}
 /* numeros */
 .num-s{background:var(--royal);color:#fff;padding:56px 0}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:28px 18px}
-.nums b{display:block;white-space:nowrap;font:700 30px/1.05 var(--serif);font-variation-settings:"opsz" 11;color:#fff;font-variant-numeric:tabular-nums}
+.nums b{display:block;white-space:nowrap;font:700 30px/1.05 var(--serif);font-variation-settings:"opsz" 11;color:#FFD45C;font-variant-numeric:tabular-nums}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.nums b{background:linear-gradient(180deg,#FFD45C 15%,#EBA719 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
 .nums span{display:block;margin-top:6px;font:500 14px/1.4 var(--sans);color:rgba(255,255,255,.88)}
 /* reserve */
 .rsv{max-width:680px;margin:0 auto;text-align:center;border-top:3px solid var(--ouro);padding-top:34px}
