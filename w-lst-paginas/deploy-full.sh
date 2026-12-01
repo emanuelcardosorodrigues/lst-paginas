@@ -48,7 +48,7 @@ echo "ANTES, tag (informativo):"; chktag antes || true
 WHO="deploy-full $(whoami)@$(hostname) $(git rev-parse --short HEAD) $(date -u +%FT%TZ)"; echo "$WHO" >> ../deploys.log
 npx wrangler deploy --assets ../dist --message "$WHO" --tag "$(git rev-parse --short HEAD)" 2>&1 | grep -v "Will match assets"
 echo "Removendo o extras (agora redundante)"; npx wrangler delete --name w-lst-paginas-extras --force || true
-sleep 10
+sleep 60 # slug novo: a borda guarda o 404 do ANTES por ~1 min (01/12, cptel-pel-pv01 caiu 2x com 10s)
 echo "DEPOIS (todas devem ser 200):"
 if ! chk; then
   echo "FALHOU: revertendo"; npx wrangler rollback --name w-lst-paginas --message "rollback deploy-full" -y || true
