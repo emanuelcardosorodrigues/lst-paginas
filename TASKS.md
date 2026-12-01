@@ -1,7 +1,7 @@
 # TASKS — lst-paginas
 
 Atualizado: 2026-12-01 · Sessão/WP: cptel-pv03 ingresso · Branch/commit: sentinela-tag-paginas
-Progresso: 100% · 2/2 WPs · próximo: copy-check pv03 A6 (contar todo R$ 83 em .r83)
+Progresso: 100% · 3/3 WPs · próximo: Chefe publica (deploy-full) a migração das fontes locais
 Verificar: local: node --test scripts/*.test.mjs
 
 ## Objetivo
@@ -37,7 +37,6 @@ Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-pagi
 5. Visual: rótulo dourado "BÔNUS DO LOTE 02" e `.selo span` no couro abaixo de AA (2,4–4,0); hero-cena retrato ampliado ~2x em 2140px e og:image retrato (pedir corte paisagem ~2400px).
 6. Monitor externo de slugs fora do ar; `/ativos-d` na raiz dá 404.
 7. `w-lst-paginas/package-lock.json` fora de sincronia (miniflare 4 no lock × ^3 no package.json): `npm ci` falha.
-8. Migrar para woff2 locais os 53 arquivos legados com Google Fonts (lista em scripts/sem-google-fonts.test.mjs).
 
 ## Bloqueios
 - Nenhum para a PV01.

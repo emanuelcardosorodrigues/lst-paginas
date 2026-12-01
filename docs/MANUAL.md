@@ -14,7 +14,11 @@ Visão geral (rotas, Workers, deploy): `docs/ESTRUTURA-PAGINAS-CLOUDFLARE.md`.
 - Botões acima do preço levam para `#oferta`; do preço para baixo, os botões têm `data-checkout` e recebem `CHECKOUT_URL` (variável no fim do HTML).
 - Placeholders entre colchetes (`[LINK-CHECKOUT]`, `[PRINT 01]`) até o dado real chegar.
 - Indexação: `robots` no head (`index,follow` só quando o Chefe pede; padrão `noindex`).
-- Google Fonts proibido; fontes woff2 em extra-pages/<slug>/fonts; trava scripts/sem-google-fonts.test.mjs no deploy-full (lista de legados só encolhe).
+- Fontes: Google Fonts proibido (zero requisição externa); trava `scripts/sem-google-fonts.test.mjs` no deploy-full (lista LEGADOS vazia; arquivo novo com o domínio falha).
+  - Onde ficam: `extra-pages/_fonts/` (compartilhada, servida em `/p/_fonts/`; o build copia para `dist/_fonts` e o Worker serve como asset; não é página, fica fora de `SCK_FIX_SLUGS` e de `slugs-todos.list`). Contém Inter 400-900, Bodoni Moda (normal/itálico, variável), Cormorant Garamond, Playfair Display e DM Sans (variáveis, normal/itálico), Poppins 500/600/700; subset latin (cobre pt-BR). Exceções por página: `extra-pages/testewslp/fonts/` (Begum, Public Sans); `ivo-slides` e `lps-slide-aula04..06` (fonts.css próprio).
+  - Página nova com fonte (extra-pages): no `<head>`, `<link rel="preload" as="font" type="font/woff2" href="../_fonts/<arquivo>.woff2" crossorigin>` e `<style>@font-face{font-family:'X';font-style:normal;font-weight:400;font-display:swap;src:url(../_fonts/<arquivo>.woff2) format('woff2')}</style>` inline (caminho relativo: a página é servida em `/p/<slug>/`). Família que falta: baixe uma vez da API css2 com User-Agent de Chrome, só o subset latin, e salve em `extra-pages/_fonts/`.
+  - Apps Vite (`col-pvia01`, `dpl-pv02`, `pda-pv01`): woff2 em `<app>/public/fonts/` e URL `/p/<slug>/fonts/<arquivo>.woff2` (mesma base do `vite.config`). Raiz (`index.html`, `index.template.html`): `public/fonts/` e `/dpl-pv01/fonts/`.
+  - Gerador `scripts/gerar-cptel-presenca.mjs` já emite o bloco local; ao mexer na fonte, edite o template, não os HTML.
 
 ## Páginas
 - `cptel-pv01`: Curso Prático Transformando Excelência em Lucro (R$ 62, lote 02), ID nova (Design System v2, tema claro). Indexável. Em 26/11 recebeu o conteúdo da antiga pv03; pv02 e pv03 apagadas (ordem do Chefe), endereços livres para variações novas. Ver `docs/ai/cptel.md`.
