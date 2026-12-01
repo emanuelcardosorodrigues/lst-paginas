@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { checkSentinelaDir } from "./guard-sentinela.mjs";
 import { transform, transformTracker, stripTag, beaconCount, addBeacon } from "./gtm-to-sentinela.mjs";
 import { lerModo } from "./gtm-modo.mjs";
-import { localizarFontes, woff2Relativo, injetarGuard, googleFontsEmDist } from "./fonts-locais.mjs";
+import { localizarFontes, woff2Relativo, removerGuardAntigo, googleFontsEmDist } from "./fonts-locais.mjs";
 import { woff2Quebrados } from "./woff2-existe.mjs";
 const MODO = lerModo();
 const SENTINELA_SLUGS = new Set(fs.readFileSync(path.resolve(import.meta.dirname, "../sentinela-slugs.list"), "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))); // com = GTM como espelhado/versionado (default); sem = remove GTM e escreve a tag
@@ -29,7 +29,7 @@ if (!process.env.FONTES_LOCAIS_DESLIGAR) for (const n of fs.readdirSync(dist, { 
   if (!/\.(html|css)$/.test(n)) continue;
   const f = path.join(dist, n), t = fs.readFileSync(f, "utf8"); let r = localizarFontes(t, n.endsWith(".css"));
   if (n.endsWith("fonts/fonts.css")) r = woff2Relativo(r);
-  if (n.endsWith(".html")) r = injetarGuard(r);
+  if (n.endsWith(".html")) r = removerGuardAntigo(r);
   if (r !== t) fs.writeFileSync(f, r);
 }
 // ativos-d referencia assets na raiz (/ativos-d/...); aqui tudo vive sob /p/.

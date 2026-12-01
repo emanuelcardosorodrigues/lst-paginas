@@ -36,15 +36,8 @@ export function localizarFontes(t, ehCss = false) {
 }
 // fonts.css do espelho do ar traz url('/<slug>/fonts/x.woff2') sem /p/ (404 no ar): vira relativo ao próprio CSS, que vive em <slug>/fonts/.
 export const woff2Relativo = (css) => css.replace(/url\((['"]?)\/(?!p\/)[a-z0-9-]+\/fonts\/([^/'")]+\.woff2)/gi, "url($1$2");
-// vTurb (smartplayer.js) injeta em runtime <link> para o css2 do Google (Inter) + woff2 do gstatic. Guard inline, 1º script do <head>:
-// bloqueia setAttribute/href de <link> e inserção de <link>/<style> que citem o Google Fonts (antes do fetch); o player não depende dele.
-export const GUARD_VTURB = `<script data-guard-gf>(function(){var R=/fonts\\.g(oogleapis|static)\\.com/;function m(n){return n&&((n.tagName==="LINK"&&R.test(n.href||n.getAttribute("href")||""))||(n.tagName==="STYLE"&&R.test(n.textContent||"")))}` +
-  `var s=Element.prototype.setAttribute;Element.prototype.setAttribute=function(k,v){if(this.tagName==="LINK"&&/^href$/i.test(k)&&R.test(v))return;return s.apply(this,arguments)};` +
-  `var d=Object.getOwnPropertyDescriptor(HTMLLinkElement.prototype,"href");if(d&&d.set)Object.defineProperty(HTMLLinkElement.prototype,"href",{get:d.get,set:function(v){if(R.test(v))return;d.set.call(this,v)},configurable:true});` +
-  `["appendChild","insertBefore"].forEach(function(f){var o=Node.prototype[f];Node.prototype[f]=function(n){return m(n)?n:o.apply(this,arguments)}});` +
-  `["append","prepend"].forEach(function(f){[Element,Document,DocumentFragment].forEach(function(C){var o=C.prototype[f];if(o)C.prototype[f]=function(){return o.apply(this,[].filter.call(arguments,function(n){return!m(n)}))}})});` +
-  `new MutationObserver(function(r){r.forEach(function(x){x.addedNodes.forEach(function(n){if(m(n))n.remove()})})}).observe(document,{childList:true,subtree:true})})()</script>`;
-export const injetarGuard = (html) => /converteai\.net/.test(html) && !html.includes("data-guard-gf") ? html.replace(/<head([^>]*)>/i, (h) => h + GUARD_VTURB) : html;
+// O espelho do ar ainda traz o guard antigo (removido por exceção do Chefe, 01/12): tira na reconstrução; some do espelho após o próximo deploy.
+export const removerGuardAntigo = (html) => html.replace(/<script data-guard-gf>[\s\S]*?<\/script>/g, "");
 // Trava do dist: lista html/css/js que ainda citam o Google Fonts (o build aborta se não vier vazia).
 export function googleFontsEmDist(dist) {
   return fs.readdirSync(dist, { recursive: true }).filter((n) => /\.(html|css|js)$/.test(n) && PADROES_GF.some((p) => fs.readFileSync(path.join(dist, n), "utf8").includes(p)));
