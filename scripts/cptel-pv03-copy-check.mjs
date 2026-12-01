@@ -1,6 +1,6 @@
 // Confere que a copy literal do Parte A §2 do briefing do ingresso CPTEL aparece no texto visivel da pv03.
 // Uso: node scripts/cptel-pv03-copy-check.mjs [--neg] [html] [briefing]
-// --neg: controle negativo (tira uma frase da pagina e exige que o check falhe).
+// --neg: controle negativo (tira uma frase e troca uma palavra dentro de <strong>; exige que os dois casos falhem).
 import fs from "node:fs";
 const args = process.argv.slice(2), NEG = args.includes("--neg"), pos = args.filter(a => !a.startsWith("--"));
 const HTML = pos[0] || new URL("../extra-pages/cptel-pv03/index.html", import.meta.url).pathname;
@@ -9,8 +9,8 @@ const norm = s => s.replace(/\s+/g, " ").trim();
 const ent = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 const decode = s => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
   .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&([a-z]+);/gi, (m, n) => ent[n.toLowerCase()] ?? m);
-let html = fs.readFileSync(HTML, "utf8");
-if (NEG) html = html.replace("A pergunta é se, no fim do mês, ", "");
+const raw = fs.readFileSync(HTML, "utf8");
+function conferir(html, caso) {
 const body = html.replace(/<head[\s\S]*?<\/head>/i, "").replace(/<(script|style|svg)[\s\S]*?<\/\1>/gi, "\n").replace(/<!--[\s\S]*?-->/g, "");
 const page = norm(decode(body.replace(/<\/?(strong|b|em|span|a|i|del|small|u|mark|time|q|cite)\b[^>]*>/gi, "").replace(/<[^>]+>/g, "\n")));
 const md = fs.readFileSync(BRIEF, "utf8");
@@ -44,13 +44,20 @@ for (let line of sec.split("\n")) {
   total++;
   if (!page.includes(line)) missing.push(line);
 }
-console.log(`blocos=15 linhas=${total} ausentes=${missing.length}`);
+console.log(`[${caso}] blocos=15 linhas=${total} ausentes=${missing.length}`);
 missing.forEach(l => console.log("AUSENTE: " + l.slice(0, 120)));
 const bad = [["A DEFINIR", /A DEFINIR/], ["[", /\[/], ["sanidade", /sanidade/i], ["travessao", /—/], ...["Planner", "Acompanhante", "Bônus do lote", "90 dias", "Versão B", "19h30"].map(w => [w, new RegExp(w)])].filter(([, r]) => r.test(page)).map(([n]) => n);
 // todo "R$ 83" do texto visivel tem de estar dentro de .r83 (contagens iguais; ao menos um)
 const r83Texto = (page.match(/R\$\s83(?!\d)/g) || []).length;
 const r83Classe = [...body.matchAll(/<(?:span|strong)\b[^>]*\bclass="[^"]*\br83\b[^"]*"[^>]*>([^<]*)</g)].reduce((n, m) => n + (decode(m[1]).match(/R\$\s83(?!\d)/g) || []).length, 0);
 if (!r83Classe || r83Texto !== r83Classe) bad.push(`R$ 83 fora de .r83 (texto=${r83Texto}, em .r83=${r83Classe})`);
-console.log(`proibidos no texto visivel: ${bad.length ? bad.join(", ") : "nenhum"}`);
-if (NEG) { console.log(missing.length ? "controle negativo OK (falhou como esperado)" : "controle negativo FALHOU (nao detectou)"); process.exit(missing.length ? 0 : 1); }
-process.exit(missing.length || bad.length ? 1 : 0);
+console.log(`[${caso}] proibidos no texto visivel: ${bad.length ? bad.join(", ") : "nenhum"}`);
+return missing.length || bad.length ? 1 : 0;
+}
+if (!NEG) process.exit(conferir(raw, "normal"));
+// --neg: os DOIS casos precisam falhar (remocao de frase e palavra trocada dentro de <strong>)
+const casos = [conferir(raw.replace("A pergunta é se, no fim do mês, ", ""), "neg: frase removida"),
+  conferir(raw.replace("vou ter que mudar tudo", "vou ter que trocar tudo"), "neg: palavra trocada em <strong>")];
+const ok = casos.every(Boolean);
+console.log(ok ? "controle negativo OK (os dois casos foram detectados)" : "controle negativo FALHOU (algum caso passou)");
+process.exit(ok ? 0 : 1);
