@@ -1,4 +1,4 @@
-/* Fontes auto-hospedadas (a live não pode depender de fonts.gstatic.com). */
+/* Fontes auto-hospedadas (a live não pode depender de um CDN de fontes.com). */
 @font-face {
   font-family: 'Bodoni Moda';
   font-style: italic;

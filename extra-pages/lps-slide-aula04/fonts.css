@@ -1,6 +1,6 @@
 /* Fontes auto-hospedadas: a apresentacao roda ao vivo e nao pode depender
-   da rede do local alcancar fonts.gstatic.com. Geradas a partir do CSS do
-   Google Fonts, subsets latin + latin-ext (cobrem pt-BR). */
+   da rede do local alcancar um CDN de fontes. Geradas a partir do CSS do
+   serviço de fontes do Google, subsets latin + latin-ext (cobrem pt-BR). */
 
 @font-face {
   font-family: 'Inter';
