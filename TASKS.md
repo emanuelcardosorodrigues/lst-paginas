@@ -1,14 +1,15 @@
 # TASKS — lst-paginas
 
 Atualizado: 2026-12-01 · Sessão/WP: cptel-pv03 ingresso · Branch/commit: sentinela-tag-paginas
-Progresso: 100% · 3/3 WPs · próximo: Chefe publica (deploy-full) a migração das fontes locais
+Progresso: 75% · 3/4 WPs · próximo: corrigir achados A1–A4 da auditoria das fontes (NAO_LIMPO) com Sonnet, redeploy e reauditoria do delta
 Verificar: local: node --test scripts/*.test.mjs
 
 ## Objetivo
 Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-paginas`. WP atual: PV do Curso Prático Transformando Excelência em Lucro (`/p/cptel-pv01`), no ar e indexável, com todos os slugs em 200.
 
 ## Estado agora
-- NO AR (w-lst-paginas 77dd5225, 01/12, zero Google Fonts nas 86 páginas (woff2 em /p/_fonts, trava no build) + domingo 20h; rollback 31d28287 → 6aecb2c0; antes 9230a7a9 auditoria LIMPO; antes a4372a5e, 86 slugs em 200): cptel-pv03 ingresso (15 blocos, noindex, checkout cptel-tck-padrao, replay A, domingo 20h; copy-check `node scripts/cptel-pv03-copy-check.mjs` 0 ausentes); rollback 245f7f0c. Antes: cptel-aulas + presenças (auditoria LIMPO a899fb4e).
+- NO AR (w-lst-paginas db2c9b74, 01/12): pv03 com 9 ajustes do Chefe (depoimentos no vão, desejos e stack em cartões, fotos dos cases, Elisa alinhada, sem cronômetro, ingresso no stack, números em ouro, 54 negritos; negrito no claro #8A5F00 por contraste — Chefe pode pedir Ouro puro); rollback 77dd5225.
+- Antes (w-lst-paginas 77dd5225, 01/12, zero Google Fonts nas 86 páginas (woff2 em /p/_fonts, trava no build) + domingo 20h; rollback 31d28287 → 6aecb2c0; antes 9230a7a9 auditoria LIMPO; antes a4372a5e, 86 slugs em 200): cptel-pv03 ingresso (15 blocos, noindex, checkout cptel-tck-padrao, replay A, domingo 20h; copy-check `node scripts/cptel-pv03-copy-check.mjs` 0 ausentes); rollback 245f7f0c. Antes: cptel-aulas + presenças (auditoria LIMPO a899fb4e).
 - Antes: df3f6d85, 78 slugs: cptel-pv02 v2 (fotos das alunas, selo, logo Central, ícones DS v2, negrito, 'lucro é liberdade'; rollback d8ff7c74) (copy v5 literal, noindex, 13 imagens geradas, checkout cptel-tck-padrao). Rollback: e4c51236 (pv02 sem ajuste mobile); 48750166 (sem pv02). cptel-pv01 intacta; pv03 livre (404). Rollback: 6b9991b0 (antes do ingresso dourado e painel navy); 536d6e4c (pv01/02/03 antigas).
 - Auditoria: delta c949de9..HEAD (bônus, A4/A5, checkout, balde, fundo do hero, fonte, dock, depoimentos, ingresso, stack, favicon, selo) NÃO auditado; publicado antes por ordem do Chefe.
 
@@ -29,6 +30,7 @@ Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-pagi
 - CRM das presenças: tags `cptel, cptel-presenca, <slug>` (6471fd8) no ar desde o deploy a4372a5e. Ficha PEL (/q, w-quiz-tool) provada no CRM em 01/12 pelo Chefe; presença ainda sem envio real de teste. Contato do Chefe ficou com tags de teste (PEL, cptel, q/cptel-pel-ficha-de-interesse) — Chefe remove.
 
 ## Pendente (em ordem)
+00. Auditoria fontes (Opus, 01/12, NAO_LIMPO sobre 5888bae): A1 médio — 30 woff2 em 404 (fonts.css de plo-pv01*/plo-up01/plo-dw01 e col-web01 sem prefixo /p/; prefixar e travar no build woff2 inexistente); A2 médio — vTurb smartplayer.js injeta Google Fonts em runtime (19 páginas; neutralizar ou registrar exceção no MANUAL); A3 baixo — controle negativo do build precisa de fixture com link injetado; A4 = este TASKS (corrigido). Delta db2c9b74 (9 ajustes pv03) não auditado.
 0. Chefe: criar short links `cptel-aula01..06-youtube`, `cptel-pel-garantir-vaga-pv` e `cptel-grupo-ficha` (fim da ficha /q/cptel-pel); apagar perfis Chromium `~/snap/chromium/common/{cptel-*,aud-pel-*}`; colar PREVIEW_EMAILS e PROGRAMA_URL em cptel-aulas; youtubeId de cada aula só no dia.
 1. cptel-pv01/02: FAQ completa (Chefe).
 2. cptel-pv02 (dono): vídeos de Elisa, Andrea, Fabiana, Nadja; logo negativo; tela da Central; termos/privacidade; horário do domingo; og.jpg sem logo; 78% a confirmar; tirar noindex. Auditoria 30/11 (baixo, abertos): logo 157 KB, bonus-* sem desfoque, HTML/a11y (eyebrow h2); auditoria v2 LIMPO 30/11, baixos: negrito em 5 textos de 2 linhas, linha 560 sem negrito em 360px, selo diz "RISCO ZERO" (Chefe confirma), sem srcset, dobra 10 com fotos da PV01.
