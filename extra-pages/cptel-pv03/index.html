@@ -123,7 +123,7 @@ h1 .hl{color:var(--ouro2)}
 /* relatos */
 .rels{display:grid;gap:44px;margin-top:34px}
 .rel{display:grid;gap:16px}
-.rmid img{border-radius:50%;width:150px;height:150px;object-fit:cover;border:3px solid var(--ouro)}
+.rmid img{margin-inline:0;border-radius:50%;width:150px;height:150px;object-fit:cover;border:3px solid var(--ouro)}
 .rmid img.fr{border-radius:12px;width:100%;max-width:340px;height:auto;aspect-ratio:3/2}
 .rmid figcaption{font:400 13px/1.4 var(--sans);color:var(--cinza);margin-top:8px}
 .rnm{font:700 16px/1.4 var(--sans)}
@@ -261,6 +261,8 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
  .rel:nth-child(even){grid-template-columns:1fr 280px}
  .rel:nth-child(even) .rmid{order:2}
  .rmid{justify-self:center;text-align:center}
+ .rmid img{margin-inline:auto}
+ .rmid figcaption{max-width:240px;margin-inline:auto}
  .rmid img.fr{max-width:300px}
  .fala{font-size:24px}
  .lg{grid-template-columns:5fr 7fr;gap:64px;align-items:start}
