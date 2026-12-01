@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { checkSentinelaDir } from "./guard-sentinela.mjs";
 import { transform, transformTracker, stripTag, beaconCount, addBeacon } from "./gtm-to-sentinela.mjs";
 import { lerModo } from "./gtm-modo.mjs";
-import { localizarFontes, PADROES_GF, woff2Relativo } from "./fonts-locais.mjs";
+import { localizarFontes, woff2Relativo, injetarGuard, googleFontsEmDist } from "./fonts-locais.mjs";
 import { woff2Quebrados } from "./woff2-existe.mjs";
 const MODO = lerModo();
 const SENTINELA_SLUGS = new Set(fs.readFileSync(path.resolve(import.meta.dirname, "../sentinela-slugs.list"), "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))); // com = GTM como espelhado/versionado (default); sem = remove GTM e escreve a tag
@@ -29,6 +29,7 @@ if (!process.env.FONTES_LOCAIS_DESLIGAR) for (const n of fs.readdirSync(dist, { 
   if (!/\.(html|css)$/.test(n)) continue;
   const f = path.join(dist, n), t = fs.readFileSync(f, "utf8"); let r = localizarFontes(t, n.endsWith(".css"));
   if (n.endsWith("fonts/fonts.css")) r = woff2Relativo(r);
+  if (n.endsWith(".html")) r = injetarGuard(r);
   if (r !== t) fs.writeFileSync(f, r);
 }
 // ativos-d referencia assets na raiz (/ativos-d/...); aqui tudo vive sob /p/.
@@ -67,7 +68,7 @@ for (const h of htmls) {
   if (MODO === "sem" && beaconCount(t) !== 1) bad.push(`${path.relative(dist, h)} sem beacon _abp (A/B), esperado 1, achou ${beaconCount(t)}`);
 }
 if (bad.length) { console.error("ABORTADO: " + (MODO === "sem" ? "GTM restante ou tag != 1: " : "tag Sentinela fora do esperado: ") + bad.join("; ")); process.exit(1); }
-const gf = fs.readdirSync(dist, { recursive: true }).filter((n) => /\.(html|css|js)$/.test(n) && PADROES_GF.some((p) => fs.readFileSync(path.join(dist, n), "utf8").includes(p)));
+const gf = googleFontsEmDist(dist);
 if (gf.length) { console.error("ABORTADO: Google Fonts em dist: " + gf.join(", ")); process.exit(1); }
 const w2 = woff2Quebrados(dist);
 if (w2.length) { console.error("ABORTADO: woff2 inexistente em dist (404 no ar): " + w2.join("; ")); process.exit(1); }
