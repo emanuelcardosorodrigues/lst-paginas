@@ -1,14 +1,15 @@
 # TASKS — lst-paginas
 
 Atualizado: 2026-12-01 · Sessão/WP: cptel-pv03 ingresso · Branch/commit: sentinela-tag-paginas
-Progresso: 75% · 3/4 WPs · próximo: corrigir achados A1–A4 da auditoria das fontes (NAO_LIMPO) com Sonnet, redeploy e reauditoria do delta
+Progresso: 90% · 3/4 WPs · próximo: reauditoria do delta 3ce8fa1c..HEAD (correções fontes A1–A3 e pv03 A1/A3/A4); Chefe decide negritos extras
 Verificar: local: node --test scripts/*.test.mjs
 
 ## Objetivo
 Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-paginas`. WP atual: PV do Curso Prático Transformando Excelência em Lucro (`/p/cptel-pv01`), no ar e indexável, com todos os slugs em 200.
 
 ## Estado agora
-- NO AR (w-lst-paginas db2c9b74, 01/12): pv03 com 9 ajustes do Chefe (depoimentos no vão, desejos e stack em cartões, fotos dos cases, Elisa alinhada, sem cronômetro, ingresso no stack, números em ouro, 56 <strong> (10 do briefing + frases-chave); negrito no claro #8A5F00 por contraste — Chefe pode pedir Ouro puro); rollback 77dd5225.
+- NO AR (w-lst-paginas e0d2e5b5, 01/12): correções da auditoria — woff2 relativos + trava woff2-existe (198 woff2 em 200), guard do vTurb contra Google Fonts em runtime (19 páginas), .fin strong legível; rollback db2c9b74.
+- Antes (db2c9b74, 01/12): pv03 com 9 ajustes do Chefe (depoimentos no vão, desejos e stack em cartões, fotos dos cases, Elisa alinhada, sem cronômetro, ingresso no stack, números em ouro, 56 <strong> (10 do briefing + frases-chave); negrito no claro #8A5F00 por contraste — Chefe pode pedir Ouro puro); rollback 77dd5225.
 - Antes (w-lst-paginas 77dd5225, 01/12, zero Google Fonts nas 86 páginas (woff2 em /p/_fonts, trava no build) + domingo 20h; rollback 31d28287 → 6aecb2c0; antes 9230a7a9 auditoria LIMPO; antes a4372a5e, 86 slugs em 200): cptel-pv03 ingresso (15 blocos, noindex, checkout cptel-tck-padrao, replay A, domingo 20h; copy-check `node scripts/cptel-pv03-copy-check.mjs` 0 ausentes); rollback 245f7f0c. Antes: cptel-aulas + presenças (auditoria LIMPO a899fb4e).
 - Antes: df3f6d85, 78 slugs: cptel-pv02 v2 (fotos das alunas, selo, logo Central, ícones DS v2, negrito, 'lucro é liberdade'; rollback d8ff7c74) (copy v5 literal, noindex, 13 imagens geradas, checkout cptel-tck-padrao). Rollback: e4c51236 (pv02 sem ajuste mobile); 48750166 (sem pv02). cptel-pv01 intacta; pv03 livre (404). Rollback: 6b9991b0 (antes do ingresso dourado e painel navy); 536d6e4c (pv01/02/03 antigas).
 - Auditoria: delta c949de9..HEAD (bônus, A4/A5, checkout, balde, fundo do hero, fonte, dock, depoimentos, ingresso, stack, favicon, selo) NÃO auditado; publicado antes por ordem do Chefe.
