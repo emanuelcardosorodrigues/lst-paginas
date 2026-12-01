@@ -152,8 +152,11 @@ h1 .hl{color:var(--ouro2)}
 .tick::before,.tick::after{content:"";position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:#fff;transform:translateY(-50%)}
 .tick::before{left:-6px}.tick::after{right:-6px}
 .inc{font:700 13px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--cinza);margin-bottom:6px}
-.inc-l li{display:flex;gap:12px;padding:9px 0;align-items:flex-start;font-size:15.5px}
-.inc-l .ic{width:22px;height:22px;color:var(--ouro);margin-top:1px}
+.stk{display:grid;gap:18px;align-items:center}
+.ing{width:100%;max-width:230px;margin:0 auto;filter:drop-shadow(0 8px 14px rgba(3,21,37,.25))}
+.inc-l{background:var(--porc);border:1px solid var(--borda);border-radius:14px;padding:4px 16px}
+.inc-l li{display:flex;gap:14px;padding:12px 0;align-items:center;font:600 16.5px/1.4 var(--sans);color:var(--tinta);border-bottom:1px solid var(--borda)}
+.inc-l li:last-child{border-bottom:0}
 .pre{text-align:center;margin-top:12px}
 .de{color:var(--cinza);font-size:17px}
 .de del{text-decoration-thickness:2px}
@@ -256,7 +259,10 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
  .rs{grid-template-columns:1fr 1fr;gap:64px;align-items:start}
  .rs h2{font-size:38px}
  .carta{padding:40px 38px}.carta blockquote{font-size:22px}
- .card{padding:36px 40px 32px}
+ .card{padding:36px 40px 32px;max-width:980px}
+ .stk{grid-template-columns:5fr 7fr;gap:36px}
+ .ing{max-width:none}
+ .card .pre,.card .btn,.card .gar{max-width:560px;margin-left:auto;margin-right:auto}
  .por b{font-size:72px}
  .nums b{font-size:44px}
  .fch{min-height:640px;display:flex;align-items:center}
@@ -490,14 +496,15 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <div class="wrap">
 <div class="card" id="card">
 <span class="tick">INGRESSO · LOTE 2</span>
-<p class="inc">O que está incluído:</p>
+<div class="stk"><img class="ing" src="images/ingresso-dourado.webp" alt="Ingresso dourado do Curso Prático Transformando Excelência em Lucro" width="760" height="389" loading="lazy">
+<div><p class="inc">O que está incluído:</p>
 <ul class="inc-l">
 <li><svg class="ic"><use href="#i-ck"/></svg><span>6 aulas online e ao vivo: de 11 a 15 de janeiro às 20h, mais o domingo, 17/01</span></li>
 <li><svg class="ic"><use href="#i-ck"/></svg><span>Uma tarefa e uma vitória prática por aula, com os seus números</span></li>
 <li><svg class="ic"><use href="#i-ck"/></svg><span>As calculadoras para fazer a conta da hora clínica e do preço</span></li>
 <li><svg class="ic"><use href="#i-ck"/></svg><span>Grupo de WhatsApp do evento, com os avisos e os links das aulas</span></li>
 <li><svg class="ic"><use href="#i-ck"/></svg><span>Perdeu uma aula? O replay fica no ar até as 18h de domingo.</span></li>
-</ul>
+</ul></div></div>
 <div class="pre"><p class="de">De <del>R$ 697</del></p>
 <p class="por"><span>Por</span> <b>R$ 62</b></p></div>
 <a class="btn" href="https://leandrostecca.com.br/r/check/cptel-tck-padrao" data-gtm-id="cta-b11-checkout">QUERO MEU INGRESSO POR R$&nbsp;62</a>
