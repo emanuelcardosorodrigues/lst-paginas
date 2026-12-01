@@ -10,7 +10,7 @@ const ent = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 const decode = s => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
   .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&([a-z]+);/gi, (m, n) => ent[n.toLowerCase()] ?? m);
 let html = fs.readFileSync(HTML, "utf8");
-if (NEG) html = html.replace("A pergunta é se, no fim do mês, essa Excelência vira lucro ou só cansaço.", "");
+if (NEG) html = html.replace("A pergunta é se, no fim do mês, ", "");
 const body = html.replace(/<head[\s\S]*?<\/head>/i, "").replace(/<(script|style|svg)[\s\S]*?<\/\1>/gi, "\n").replace(/<!--[\s\S]*?-->/g, "");
 const page = norm(decode(body.replace(/<\/?(strong|b|em|span|a|i|del|small|u|mark|time|q|cite)\b[^>]*>/gi, "").replace(/<[^>]+>/g, "\n")));
 const md = fs.readFileSync(BRIEF, "utf8");
@@ -49,7 +49,7 @@ missing.forEach(l => console.log("AUSENTE: " + l.slice(0, 120)));
 const bad = [["A DEFINIR", /A DEFINIR/], ["[", /\[/], ["sanidade", /sanidade/i], ["travessao", /—/], ...["Planner", "Acompanhante", "Bônus do lote", "90 dias", "Versão B", "19h30"].map(w => [w, new RegExp(w)])].filter(([, r]) => r.test(page)).map(([n]) => n);
 // todo "R$ 83" do texto visivel tem de estar dentro de .r83 (contagens iguais; ao menos um)
 const r83Texto = (page.match(/R\$\s83(?!\d)/g) || []).length;
-const r83Classe = [...body.matchAll(/<span\b[^>]*\bclass="[^"]*\br83\b[^"]*"[^>]*>([^<]*)</g)].reduce((n, m) => n + (decode(m[1]).match(/R\$\s83(?!\d)/g) || []).length, 0);
+const r83Classe = [...body.matchAll(/<(?:span|strong)\b[^>]*\bclass="[^"]*\br83\b[^"]*"[^>]*>([^<]*)</g)].reduce((n, m) => n + (decode(m[1]).match(/R\$\s83(?!\d)/g) || []).length, 0);
 if (!r83Classe || r83Texto !== r83Classe) bad.push(`R$ 83 fora de .r83 (texto=${r83Texto}, em .r83=${r83Classe})`);
 console.log(`proibidos no texto visivel: ${bad.length ? bad.join(", ") : "nenhum"}`);
 if (NEG) { console.log(missing.length ? "controle negativo OK (falhou como esperado)" : "controle negativo FALHOU (nao detectou)"); process.exit(missing.length ? 0 : 1); }

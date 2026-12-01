@@ -46,6 +46,9 @@ section[id]{scroll-margin-top:12px}
 h2{font-size:26px;line-height:1.14;letter-spacing:-.01em;text-wrap:balance}
 .light h2{color:var(--tinta)}
 .hl{color:var(--ouro)}.dark .hl{color:var(--ouro2)}
+strong{font-weight:700}.dark strong{color:var(--ouro2)}.light strong{color:#8A5F00}
+.hl,.r83,.dark .hl,.light .hl{font-weight:inherit}
+.light strong.r83{color:var(--verm)}.dark .card strong{color:#8A5F00}.dark .card .gar strong,.dark .card .por strong{color:var(--tinta)}.dark .hl{color:var(--ouro2)}
 p+p{margin-top:14px}
 strong{font-weight:700}
 .rv{}
@@ -161,15 +164,15 @@ h1 .hl{color:var(--ouro2)}
 .de{color:var(--cinza);font-size:17px}
 .de del{text-decoration-thickness:2px}
 .por{font:700 22px/1 var(--serif);font-variation-settings:"opsz" 11;color:var(--tinta);margin:2px 0 16px}
-.por b{font:700 64px/1 var(--serif);font-variation-settings:"opsz" 11;margin-left:6px}
+.por strong{font:700 64px/1 var(--serif);font-variation-settings:"opsz" 11;margin-left:6px}
 .gar{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-size:14.5px;color:var(--cinza);background:var(--porc);border-radius:10px;padding:14px}
 .gar .ic{color:var(--ouro);width:28px;height:28px}
 .gar strong{color:var(--tinta)}
 /* numeros */
 .num-s{background:var(--royal);color:#fff;padding:56px 0}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:28px 18px}
-.nums b{display:block;white-space:nowrap;font:700 30px/1.05 var(--serif);font-variation-settings:"opsz" 11;color:#FFD45C;font-variant-numeric:tabular-nums}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.nums b{background:linear-gradient(180deg,#FFD45C 15%,#EBA719 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
+.nums strong{display:block;white-space:nowrap;font:700 30px/1.05 var(--serif);font-variation-settings:"opsz" 11;color:#FFD45C;font-variant-numeric:tabular-nums}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.nums strong{background:linear-gradient(180deg,#FFD45C 15%,#EBA719 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
 .nums span{display:block;margin-top:6px;font:500 14px/1.4 var(--sans);color:rgba(255,255,255,.88)}
 /* reserve */
 .rsv{max-width:680px;margin:0 auto;text-align:center;border-top:3px solid var(--ouro);padding-top:34px}
@@ -264,8 +267,8 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
  .stk{grid-template-columns:5fr 7fr;gap:36px}
  .ing{max-width:none}
  .card .pre,.card .btn,.card .gar{max-width:560px;margin-left:auto;margin-right:auto}
- .por b{font-size:72px}
- .nums b{font-size:44px}
+ .por strong{font-size:72px}
+ .nums strong{font-size:44px}
  .fch{min-height:640px;display:flex;align-items:center}
  .fch .bg{position:absolute;inset:0;height:auto}
  .fch .bg::after{background:rgba(3,21,37,.75)}
@@ -274,7 +277,7 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
  .faq summary{font-size:18px}
 }
 @media (min-width:1100px){.nums{grid-template-columns:repeat(4,1fr);gap:28px}}
-@media (max-width:359px){.nums b{font-size:23px}h1{font-size:26px}}
+@media (max-width:359px){.nums strong{font-size:23px}h1{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1!important;transform:none!important}}
 </style>
 </head>
@@ -300,8 +303,8 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <p class="selo">Online e ao vivo · 6 aulas</p>
 <p class="evento">Curso Prático Transformando Excelência em Lucro</p>
 <div id="promessa">
-<h1>Em 6 aulas, construa e dê os primeiros passos no plano que vai colocar <span class="hl">R$&nbsp;100 mil por mês</span> no seu consultório</h1>
-<p class="sub">Sem nenhuma cadeira a mais. Com o Dr. Leandro Stecca, dentista com quase 30 anos de clínica, e uma tarefa feita no seu consultório ao fim de cada aula.</p>
+<h1>Em 6 aulas, construa e dê os primeiros passos no plano que vai colocar <strong class="hl">R$&nbsp;100 mil por mês</strong> no seu consultório</h1>
+<p class="sub">Sem nenhuma cadeira a mais. Com o Dr. Leandro Stecca, dentista com quase 30 anos de clínica, e <strong>uma tarefa feita no seu consultório ao fim de cada aula</strong>.</p>
 </div>
 </div></div>
 </section>
@@ -311,7 +314,7 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <div class="wrap">
 <ul class="logi">
 <li><svg class="ic"><use href="#i-cal"/></svg><span>De 11 a 15 de janeiro, mais a aula de domingo, 17/01</span></li>
-<li><svg class="ic"><use href="#i-clock"/></svg><span>Às 20h, depois do último paciente. Domingo: 20h</span></li>
+<li><svg class="ic"><use href="#i-clock"/></svg><span>Às <strong>20h, depois do último paciente.</strong> Domingo: 20h</span></li>
 <li><svg class="ic"><use href="#i-lap"/></svg><span>Online e ao vivo, com o acesso no seu WhatsApp e no seu e-mail</span></li>
 <li><svg class="ic"><use href="#i-play"/></svg><span>Perdeu uma aula? O replay fica no ar até as 18h de domingo.</span></li>
 <li><svg class="ic"><use href="#i-shield"/></svg><span>Garantia incondicional de 7 dias</span></li>
@@ -325,7 +328,7 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <div class="wrap">
 <div class="pgrid">
 <div class="rv"><h2>Mais de 1.700 dentistas já passaram pelos cursos do Leandro. Veja o que eles escrevem</h2>
-<p class="txt" style="margin-top:16px">Mais de 1.700 dentistas já passaram pelos cursos do Leandro. Aqui é o que eles escrevem no grupo e no direct, do jeito que escreveram.</p>
+<p class="txt" style="margin-top:16px">Mais de 1.700 dentistas já passaram pelos cursos do Leandro. Aqui é <strong>o que eles escrevem no grupo e no direct</strong>, do jeito que escreveram.</p>
 <div class="pextra"><figure class="pc rv"><img src="images/depo-elisa.webp" alt="Print real de comentários de aluna no YouTube" width="752" height="219" loading="lazy"></figure>
 <figure class="pc rv" style="--d:.08s"><img src="images/depo-mthodonto.webp" alt="Print real de comentários de aluno no YouTube" width="720" height="203" loading="lazy"></figure></div></div>
 <div class="pbig">
@@ -348,7 +351,7 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <section id="aulas" class="dark sec">
 <div class="wrap">
 <div class="txt rv" style="margin:0 auto;text-align:center"><h2>Seis aulas, e de cada uma você sai com um passo dado no seu consultório</h2>
-<p class="intro">Cada aula tem um tema, uma tarefa e uma vitória prática. A tarefa você faz na mesma noite, com os seus números. As calculadoras fazem a conta: você preenche os seus dados.</p></div>
+<p class="intro">Cada aula tem um tema, uma tarefa e uma vitória prática. <strong>A tarefa você faz na mesma noite, com os seus números.</strong> As calculadoras fazem a conta: você preenche os seus dados.</p></div>
 <ol class="tl">
 <li class="au rv"><p class="ad">Aula 01 · segunda, 11 de janeiro, 20h</p>
 <h3><span class="lb">Tema:</span> o furo que faz a sua Excelência Odontológica te dar prejuízo, e onde está o dinheiro que já é seu.</h3>
@@ -385,16 +388,16 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <h2 class="rv">O curso foi feito para o dentista que quer</h2>
 <div>
 <ul class="wl">
-<li class="rv"><svg class="ic"><use href="#i-ck"/></svg><span>Saber, no dia 30, quanto ficou no próprio bolso.</span></li>
-<li class="rv"><svg class="ic"><use href="#i-ck"/></svg><span>Parar de cobrar no chute e passar orçamento sem medo do "quanto custa?".</span></li>
-<li class="rv"><svg class="ic"><use href="#i-ck"/></svg><span>Pagar o dentista parceiro do jeito certo, sem trabalhar para pagar os outros.</span></li>
-<li class="rv"><svg class="ic"><use href="#i-ck"/></svg><span>Trazer de volta o paciente que sumiu, sem gastar com anúncio.</span></li>
-<li class="rv"><svg class="ic"><use href="#i-ck"/></svg><span>Render mais com as 1, 2 ou 3 cadeiras que já tem, em vez de abrir mais uma.</span></li>
-<li class="rv"><svg class="ic"><use href="#i-ck"/></svg><span>Trabalhar menos horas sem ganhar menos.</span></li>
-<li class="rv"><svg class="ic"><use href="#i-ck"/></svg><span>Ver a clínica funcionando mesmo quando não está lá.</span></li>
-<li class="rv"><svg class="ic"><use href="#i-ck"/></svg><span>Ter dinheiro sobrando para reinvestir: equipamento novo, segunda cadeira.</span></li>
+<li class="rv"><svg class="ic"><use href="#i-ck"/></svg><span>Saber, no dia 30, <strong>quanto ficou no próprio bolso</strong>.</span></li>
+<li class="rv"><svg class="ic"><use href="#i-ck"/></svg><span><strong>Parar de cobrar no chute</strong> e passar orçamento sem medo do "quanto custa?".</span></li>
+<li class="rv"><svg class="ic"><use href="#i-ck"/></svg><span><strong>Pagar o dentista parceiro do jeito certo</strong>, sem trabalhar para pagar os outros.</span></li>
+<li class="rv"><svg class="ic"><use href="#i-ck"/></svg><span><strong>Trazer de volta o paciente que sumiu</strong>, sem gastar com anúncio.</span></li>
+<li class="rv"><svg class="ic"><use href="#i-ck"/></svg><span><strong>Render mais com as 1, 2 ou 3 cadeiras que já tem</strong>, em vez de abrir mais uma.</span></li>
+<li class="rv"><svg class="ic"><use href="#i-ck"/></svg><span><strong>Trabalhar menos horas sem ganhar menos</strong>.</span></li>
+<li class="rv"><svg class="ic"><use href="#i-ck"/></svg><span><strong>Ver a clínica funcionando</strong> mesmo quando não está lá.</span></li>
+<li class="rv"><svg class="ic"><use href="#i-ck"/></svg><span><strong>Ter dinheiro sobrando para reinvestir</strong>: equipamento novo, segunda cadeira.</span></li>
 </ul>
-<p class="fin rv">E tudo isso sem ser bom com números. As calculadoras fazem a conta. Você é dentista, gerente e chefe ao mesmo tempo, e o curso respeita isso: 20h, depois do último paciente.</p>
+<p class="fin rv">E tudo isso sem ser bom com números. <strong>As calculadoras fazem a conta.</strong> Você é dentista, gerente e chefe ao mesmo tempo, e o curso respeita isso: 20h, depois do último paciente.</p>
 </div>
 </div>
 </section>
@@ -407,17 +410,17 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <article class="case rv"><img class="cf" src="images/case-jose-ronaldo.webp" alt="Dr. José Ronaldo" width="84" height="84" loading="lazy">
 <p class="cn"><span class="nm">Dr. José Ronaldo</span> · São José do Rio Pardo, SP · 3 consultórios</p>
 <p class="fat">Faturamento de R$ 100.000 para R$ 110.000 por mês</p>
-<p class="lu">Lucro de R$ 4.000 para <span class="big">R$ 22.000</span> por mês</p></article>
+<p class="lu"><strong>Lucro de R$ 4.000 para <span class="big">R$ 22.000</span> por mês</strong></p></article>
 <article class="case rv" style="--d:.1s"><img class="cf" src="images/case-maria-emilia.webp" alt="Dra. Maria Emília" width="84" height="84" loading="lazy">
-<p class="cn"><span class="nm">Dra. Maria Emília</span> · São João Nepomuceno, MG, cidade de 26 mil habitantes · 2 consultórios</p>
+<p class="cn"><span class="nm">Dra. Maria Emília</span> · São João Nepomuceno, MG, cidade de <strong>26 mil habitantes</strong> · 2 consultórios</p>
 <p class="fat">Faturamento de R$ 60.000 para R$ 70.000 por mês</p>
-<p class="lu">Lucro de R$ 6.000 para <span class="big">R$ 16.000</span> por mês</p></article>
+<p class="lu"><strong>Lucro de R$ 6.000 para <span class="big">R$ 16.000</span> por mês</strong></p></article>
 <article class="case rv" style="--d:.2s"><img class="cf" src="images/case-ana-beatriz.webp" alt="Dra. Ana Beatriz" width="84" height="84" loading="lazy">
 <p class="cn"><span class="nm">Dra. Ana Beatriz</span> · Juiz de Fora, MG · 1 cadeira</p>
 <p class="fat">Faturamento de R$ 30.000 para R$ 45.000 por mês</p>
-<p class="lu">Lucro de R$ 7.000 para <span class="big">R$ 13.000</span> por mês</p></article>
+<p class="lu"><strong>Lucro de R$ 7.000 para <span class="big">R$ 13.000</span> por mês</strong></p></article>
 </div>
-<p class="nota rv">Cidade pequena ou grande, 1 cadeira ou 3 consultórios. O que mudou primeiro foi o lucro.</p>
+<p class="nota rv">Cidade pequena ou grande, 1 cadeira ou 3 consultórios. <strong>O que mudou primeiro foi o lucro.</strong></p>
 </div>
 </section>
 
@@ -428,21 +431,21 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <div class="rels">
 <article class="rel rv"><figure class="rmid"><img src="images/aluna-elisa.webp" alt="Dra. Elisa Dias Gomes" width="192" height="192" loading="lazy"><figcaption>Dra. Elisa, no depoimento gravado em novembro de 2026.</figcaption></figure>
 <div><p class="rnm">Relato 1 · Dra. Elisa Dias Gomes, Lima Duarte, MG</p>
-<p class="antes">Antes: sobravam menos de R$ 2.000 por mês, e ela achava que o problema era ela.</p>
-<p class="fala">«eu consigo fazer o consultório com menos paciente, render o mesmo tanto que com muitos, o problema da minha clínica nunca foi falta de pacientes o problema da minha clínica era a falta de gestão»</p>
-<p class="depois">Depois: passou a sobrar para reinvestir. Comprou o primeiro scanner intraoral da cidade e está montando a segunda cadeira, sem trabalhar mais horas.</p></div></article>
+<p class="antes">Antes: sobravam <strong>menos de R$ 2.000 por mês</strong>, e ela achava que o problema era ela.</p>
+<p class="fala">«eu consigo fazer o consultório com menos paciente, render o mesmo tanto que com muitos, o problema da minha clínica <strong>nunca foi falta de pacientes o problema da minha clínica era a falta de gestão</strong>»</p>
+<p class="depois">Depois: passou a sobrar para reinvestir. <strong>Comprou o primeiro scanner intraoral da cidade</strong> e está montando a segunda cadeira, sem trabalhar mais horas.</p></div></article>
 <article class="rel rv"><figure class="rmid"><img class="fr" src="images/depo-thais.webp" alt="Dra. Thais Fernandes de Oliveira em depoimento gravado" width="1024" height="675" loading="lazy"><figcaption>Dra. Thais, no depoimento gravado em novembro de 2026.</figcaption></figure>
 <div><p class="rnm">Relato 2 · Dra. Thais Fernandes de Oliveira, Juiz de Fora, MG</p>
-<p class="antes">Antes: faturamento alto e uma clínica que dava <span class="r83">R$ 83</span> de lucro por mês, porque pagava os dentistas parceiros do jeito errado.</p>
-<p class="fala">«quando eu fiz esse cálculo que eu falei, eu vi onde estava o problema. Eu falei, vou ter que mudar tudo.»</p>
-<p class="depois">Agora: está reestruturando a gestão com o Leandro.</p></div></article>
+<p class="antes">Antes: faturamento alto e uma clínica que dava <strong class="r83">R$ 83</strong> de lucro por mês, porque pagava os dentistas parceiros do jeito errado.</p>
+<p class="fala">«quando eu fiz esse cálculo que eu falei, eu vi onde estava o problema. Eu falei, <strong>vou ter que mudar tudo</strong>.»</p>
+<p class="depois">Agora: está <strong>reestruturando a gestão</strong> com o Leandro.</p></div></article>
 <article class="rel rv"><figure class="rmid"><img src="images/aluna-andrea.webp" alt="Andrea" width="192" height="192" loading="lazy"><figcaption>Andrea</figcaption></figure>
 <div><p class="rnm">Relato 3 · Andrea</p>
-<p class="antes">Antes: já tinha passado «por todos os cursos que a gente compra, que a gente tenta participar».</p>
-<p class="fala">«Desde que eu coloquei, mesmo tendo feito errado, deu certo, entendeu? Eu bati 28 mil e fazia tempo que eu não ganhava.»</p></div></article>
+<p class="antes">Antes: já tinha passado «<strong>por todos os cursos que a gente compra</strong>, que a gente tenta participar».</p>
+<p class="fala">«Desde que eu coloquei, mesmo tendo feito errado, deu certo, entendeu? <strong>Eu bati 28 mil</strong> e fazia tempo que eu não ganhava.»</p></div></article>
 <article class="rel rv"><figure class="rmid"><img src="images/aluna-fabiana.webp" alt="Fabiana" width="192" height="192" loading="lazy"><figcaption>Fabiana</figcaption></figure>
 <div><p class="rnm">Relato 4 · Fabiana</p>
-<p class="fala">«eu nunca tive gerente, então eu era a dentista, a gerente, a chefe. Eu enxergo, eu enxergo o problema, eu não sei por onde começar a mudança.»</p>
+<p class="fala">«eu nunca tive gerente, então <strong>eu era a dentista, a gerente, a chefe</strong>. Eu enxergo, eu enxergo o problema, eu não sei por onde começar a mudança.»</p>
 <p class="depois">O curso é esse começo.</p></div></article>
 </div>
 <div class="btn-wrap"><a class="btn" href="#oferta" data-gtm-id="cta-b08-relatos">QUERO MEU INGRESSO</a></div>
@@ -458,9 +461,9 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <h2>Quem vai te guiar é dentista de clínica, com quase 30 anos de consultório</h2>
 <p class="nome" style="margin-top:22px">Dr. Leandro Stecca</p>
 <p class="cred">Periodontista · quase 30 anos de consultório · 15 anos de aula em faculdade · dono de clínicas em mais de um estado</p>
-<p>Ele viveu o mesmo problema que você: clínica cheia e pouco sobrando. A conta mudou quando ele parou de buscar mais e organizou o que já tinha. Hoje a Simpla, a clínica dele, funciona sem ele dentro dela.</p>
-<blockquote class="lq">«Demorou pra virar a chave e fazer a odontologia trabalhar pra eu ter uma vida muito boa. E a minha vida muito boa não pode ser dentro de uma parede de consultório.»</blockquote>
-<p>Mais de 1.700 dentistas já passaram pelos cursos dele. No curso, ele fala de dentista para dentista, em reais, com a conta feita na sua frente.</p>
+<p>Ele viveu o mesmo problema que você: <strong>clínica cheia e pouco sobrando</strong>. A conta mudou quando ele parou de buscar mais e organizou o que já tinha. Hoje a Simpla, a clínica dele, funciona sem ele dentro dela.</p>
+<blockquote class="lq">«<strong>Demorou pra virar a chave</strong> e fazer a odontologia trabalhar pra eu ter uma vida muito boa. E a minha vida muito boa não pode ser dentro de uma parede de consultório.»</blockquote>
+<p>Mais de 1.700 dentistas já passaram pelos cursos dele. No curso, ele fala de dentista para dentista, em reais, <strong>com a conta feita na sua frente</strong>.</p>
 </div>
 </div>
 <div class="gal">
@@ -481,13 +484,13 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <ul class="vai">
 <li><svg class="ic"><use href="#i-arr"/></svg><span>Calcular a sua hora clínica e o preço lucrativo dos seus procedimentos;</span></li>
 <li><svg class="ic"><use href="#i-arr"/></svg><span>Montar o acordo certo com o seu dentista parceiro;</span></li>
-<li><svg class="ic"><use href="#i-arr"/></svg><span>Trazer de volta, pelo WhatsApp, o orçamento parado e o paciente que sumiu;</span></li>
+<li><svg class="ic"><use href="#i-arr"/></svg><span><strong>Trazer de volta, pelo WhatsApp</strong>, o orçamento parado e o paciente que sumiu;</span></li>
 <li><svg class="ic"><use href="#i-arr"/></svg><span>Ajustar o seu Google Meu Negócio para atrair quem paga pela sua Excelência;</span></li>
 <li><svg class="ic"><use href="#i-arr"/></svg><span>Fechar o seu plano dos R$ 100 mil e marcar o próximo passo.</span></li>
 </ul>
 </div>
 <div class="carta rv" style="--d:.1s"><p class="eb">Palavra do Leandro</p>
-<blockquote>"Eu passei quase 30 anos na clínica. Sei como é atender o dia inteiro e não saber, no fim do mês, quanto ficou para você. Nessas seis noites, a gente faz a conta junto, com os seus números, tá? Você sai de cada aula com uma tarefa feita. Faturamento é vaidade, lucro é liberdade."</blockquote>
+<blockquote>"Eu passei quase 30 anos na clínica. Sei como é atender o dia inteiro e não saber, no fim do mês, <strong>quanto ficou para você</strong>. Nessas seis noites, a gente faz a conta junto, com os seus números, tá? Você sai de cada aula com uma tarefa feita. <strong>Faturamento é vaidade, lucro é liberdade.</strong>"</blockquote>
 <p class="assin">Dr. Leandro Stecca</p></div>
 </div>
 </section>
@@ -500,14 +503,14 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <div class="stk"><img class="ing" src="images/ingresso-dourado.webp" alt="Ingresso dourado do Curso Prático Transformando Excelência em Lucro" width="760" height="389" loading="lazy">
 <div><p class="inc">O que está incluído:</p>
 <ul class="inc-l">
-<li><svg class="ic"><use href="#i-ck"/></svg><span>6 aulas online e ao vivo: de 11 a 15 de janeiro às 20h, mais o domingo, 17/01</span></li>
-<li><svg class="ic"><use href="#i-ck"/></svg><span>Uma tarefa e uma vitória prática por aula, com os seus números</span></li>
-<li><svg class="ic"><use href="#i-ck"/></svg><span>As calculadoras para fazer a conta da hora clínica e do preço</span></li>
-<li><svg class="ic"><use href="#i-ck"/></svg><span>Grupo de WhatsApp do evento, com os avisos e os links das aulas</span></li>
-<li><svg class="ic"><use href="#i-ck"/></svg><span>Perdeu uma aula? O replay fica no ar até as 18h de domingo.</span></li>
+<li><svg class="ic"><use href="#i-ck"/></svg><span><strong>6 aulas online e ao vivo</strong>: de 11 a 15 de janeiro às 20h, mais o domingo, 17/01</span></li>
+<li><svg class="ic"><use href="#i-ck"/></svg><span><strong>Uma tarefa e uma vitória prática por aula</strong>, com os seus números</span></li>
+<li><svg class="ic"><use href="#i-ck"/></svg><span><strong>As calculadoras para fazer a conta</strong> da hora clínica e do preço</span></li>
+<li><svg class="ic"><use href="#i-ck"/></svg><span><strong>Grupo de WhatsApp do evento</strong>, com os avisos e os links das aulas</span></li>
+<li><svg class="ic"><use href="#i-ck"/></svg><span>Perdeu uma aula? <strong>O replay fica no ar até as 18h de domingo.</strong></span></li>
 </ul></div></div>
 <div class="pre"><p class="de">De <del>R$ 697</del></p>
-<p class="por"><span>Por</span> <b>R$ 62</b></p></div>
+<p class="por"><span>Por</span> <strong>R$ 62</strong></p></div>
 <a class="btn" href="https://leandrostecca.com.br/r/check/cptel-tck-padrao" data-gtm-id="cta-b11-checkout">QUERO MEU INGRESSO POR R$&nbsp;62</a>
 <p class="gar"><svg class="ic"><use href="#i-shield"/></svg><span><strong>Garantia incondicional de 7 dias.</strong> Você assiste, faz a conta, testa. Se mudar de ideia por qualquer motivo, basta uma mensagem para a nossa equipe e devolvemos o valor integral.</span></p>
 </div>
@@ -517,10 +520,10 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <!-- BLOCO 12 · faixa de números -->
 <section id="numeros" class="num-s">
 <div class="wrap"><ul class="nums">
-<li class="rv"><b class="num" data-count="1700" data-pre="+">+1.700</b> <span>dentistas já passaram pelos cursos do Leandro</span></li>
-<li class="rv" style="--d:.08s"><b class="num" data-count="22000" data-pre="R$ ">R$ 22.000</b> <span>de lucro por mês · Dr. José Ronaldo, SP (eram R$ 4.000)</span></li>
-<li class="rv" style="--d:.16s"><b class="num" data-count="16000" data-pre="R$ ">R$ 16.000</b> <span>de lucro por mês · Dra. Maria Emília, MG (eram R$ 6.000)</span></li>
-<li class="rv" style="--d:.24s"><b class="num" data-count="13000" data-pre="R$ ">R$ 13.000</b> <span>de lucro por mês · Dra. Ana Beatriz, MG (eram R$ 7.000)</span></li>
+<li class="rv"><strong class="num" data-count="1700" data-pre="+">+1.700</strong> <span>dentistas já passaram pelos cursos do Leandro</span></li>
+<li class="rv" style="--d:.08s"><strong class="num" data-count="22000" data-pre="R$ ">R$ 22.000</strong> <span>de lucro por mês · Dr. José Ronaldo, SP (eram R$ 4.000)</span></li>
+<li class="rv" style="--d:.16s"><strong class="num" data-count="16000" data-pre="R$ ">R$ 16.000</strong> <span>de lucro por mês · Dra. Maria Emília, MG (eram R$ 6.000)</span></li>
+<li class="rv" style="--d:.24s"><strong class="num" data-count="13000" data-pre="R$ ">R$ 13.000</strong> <span>de lucro por mês · Dra. Ana Beatriz, MG (eram R$ 7.000)</span></li>
 </ul></div>
 </section>
 
@@ -528,8 +531,8 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <section id="reserve" class="dark sec">
 <div class="wrap"><div class="rsv rv">
 <h2>Reserve as noites de 11 a 15 de janeiro e o domingo</h2>
-<p>A tarefa de cada aula é feita ao vivo, junto com o Leandro, com os seus números na tela. É assim que você chega a domingo com o plano construído e os primeiros passos dados.</p>
-<p class="box">Se perder uma noite, o replay fica no ar até as 18h de domingo. Depois disso, sai do ar.</p>
+<p>A tarefa de cada aula é feita ao vivo, junto com o Leandro, com os seus números na tela. É assim que você <strong>chega a domingo com o plano construído</strong> e os primeiros passos dados.</p>
+<p class="box">Se perder uma noite, o replay fica no ar até as 18h de domingo. <strong>Depois disso, sai do ar.</strong></p>
 <p class="box">Hoje o ingresso está no lote 2, por R$ 62.</p>
 <div class="btn-wrap"><a class="btn" href="#oferta" data-gtm-id="cta-b13-reserve">QUERO MEU INGRESSO</a></div>
 </div></div>
@@ -541,13 +544,13 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <h2 class="rv" style="text-align:center">As perguntas que um dentista desconfiado faz antes de entrar</h2>
 <div class="faq">
 <details><summary>Preciso ser bom com números?</summary><div class="ans"><p>Não. As calculadoras fazem a conta. Você preenche os seus dados e sai de cada aula com a tarefa feita.</p></div></details>
-<details><summary>Meu consultório é pequeno e a minha cidade também. Serve para mim?</summary><div class="ans"><p>Serve. A Dra. Maria Emília atende numa cidade de 26 mil habitantes. A Dra. Ana Beatriz tem 1 cadeira. O plano parte do que você já tem: a sua hora, a sua base de pacientes e as mãos que já trabalham com você.</p></div></details>
-<details><summary>Já fiz curso de gestão e não mudou nada. Por que agora seria diferente?</summary><div class="ans"><p>Porque quem ensina é dentista com quase 30 anos de clínica, e a conta é feita com os números do seu consultório, uma tarefa por noite. A Andrea também tinha feito vários cursos antes.</p></div></details>
-<details><summary>Não tenho tempo. Como encaixo isso?</summary><div class="ans"><p>As aulas são às 20h, depois do último paciente. A tarefa é feita na mesma noite.</p></div></details>
+<details><summary>Meu consultório é pequeno e a minha cidade também. Serve para mim?</summary><div class="ans"><p><strong>Serve.</strong> A Dra. Maria Emília atende numa cidade de 26 mil habitantes. A Dra. Ana Beatriz tem 1 cadeira. O plano parte do que você já tem: a sua hora, a sua base de pacientes e as mãos que já trabalham com você.</p></div></details>
+<details><summary>Já fiz curso de gestão e não mudou nada. Por que agora seria diferente?</summary><div class="ans"><p>Porque <strong>quem ensina é dentista com quase 30 anos de clínica</strong>, e a conta é feita com os números do seu consultório, uma tarefa por noite. A Andrea também tinha feito vários cursos antes.</p></div></details>
+<details><summary>Não tenho tempo. Como encaixo isso?</summary><div class="ans"><p>As aulas são às 20h, depois do último paciente. <strong>A tarefa é feita na mesma noite.</strong></p></div></details>
 <details><summary>Vai ficar gravado?</summary><div class="ans"><p>Sim. As aulas ficam gravadas até as 18h de domingo.</p></div></details>
-<details><summary>Como vou receber o acesso?</summary><div class="ans"><p>Assim que você comprar, recebe uma mensagem no WhatsApp e no e-mail com todos os detalhes. Dúvida de acesso ou pagamento: suporte no WhatsApp, <a href="https://l.leandrostecca.com.br/tel-suporte" data-gtm-id="link-suporte" rel="noopener">https://l.leandrostecca.com.br/tel-suporte</a></p></div></details>
-<details><summary>E se eu não gostar?</summary><div class="ans"><p>A garantia é incondicional. Em até 7 dias, basta uma mensagem para a nossa equipe e devolvemos o valor integral, sem precisar explicar o motivo.</p></div></details>
-<details><summary>No fim, vão me vender outra coisa?</summary><div class="ans"><p>Na aula de domingo, o Leandro apresenta o programa completo para quem quiser seguir com ele. Entrar é escolha sua. O plano e os passos que você deu nas 6 noites ficam com você.</p></div></details>
+<details><summary>Como vou receber o acesso?</summary><div class="ans"><p>Assim que você comprar, <strong>recebe uma mensagem no WhatsApp e no e-mail</strong> com todos os detalhes. Dúvida de acesso ou pagamento: suporte no WhatsApp, <a href="https://l.leandrostecca.com.br/tel-suporte" data-gtm-id="link-suporte" rel="noopener">https://l.leandrostecca.com.br/tel-suporte</a></p></div></details>
+<details><summary>E se eu não gostar?</summary><div class="ans"><p><strong>A garantia é incondicional.</strong> Em até 7 dias, basta uma mensagem para a nossa equipe e devolvemos o valor integral, sem precisar explicar o motivo.</p></div></details>
+<details><summary>No fim, vão me vender outra coisa?</summary><div class="ans"><p>Na aula de domingo, o Leandro apresenta o programa completo para quem quiser seguir com ele. <strong>Entrar é escolha sua.</strong> O plano e os passos que você deu nas 6 noites ficam com você.</p></div></details>
 </div>
 </div>
 </section>
@@ -557,9 +560,9 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <picture class="bg" aria-hidden="true"><source media="(min-width:900px)" srcset="images/hero-desktop.webp" type="image/webp" width="1920" height="1080"><img src="images/hero-mobile.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async"></picture>
 <div class="in-t"><div class="wrap"><div class="txt">
 <h2>Amanhã tem paciente na sua cadeira. Você vai saber quanto ele deixa no seu bolso?</h2>
-<p style="margin-top:20px">Daqui a pouco tem mais um paciente sentado na sua cadeira. Você vai atender com a mesma Excelência de sempre. A pergunta é se, no fim do mês, essa Excelência vira lucro ou só cansaço.</p>
-<p>Você pode fechar esta página e seguir fazendo mais. Ou pode passar seis noites com o Leandro, fazendo a conta com os seus números, e chegar a domingo com o plano construído e os primeiros passos dados no seu consultório.</p>
-<p class="lin">De 11 a 15 de janeiro, às 20h, mais a aula de domingo. Lote 2, de R$ 697 por R$ 62, com garantia incondicional de 7 dias.</p>
+<p style="margin-top:20px">Daqui a pouco tem mais um paciente sentado na sua cadeira. Você vai atender com a mesma Excelência de sempre. A pergunta é se, no fim do mês, <strong>essa Excelência vira lucro ou só cansaço</strong>.</p>
+<p>Você pode fechar esta página e seguir fazendo mais. Ou pode <strong>passar seis noites com o Leandro</strong>, fazendo a conta com os seus números, e chegar a domingo com o plano construído e os primeiros passos dados no seu consultório.</p>
+<p class="lin">De 11 a 15 de janeiro, às 20h, mais a aula de domingo. <strong>Lote 2, de R$ 697 por R$ 62</strong>, com garantia incondicional de 7 dias.</p>
 <div class="btn-wrap"><a class="btn" href="#oferta" data-gtm-id="cta-b15-fechamento">QUERO MEU INGRESSO</a></div>
 </div></div></div>
 </section>
