@@ -32,3 +32,5 @@ export function localizarFontes(t, ehCss = false) {
     return `<style>${css(u.replaceAll("&amp;", "&"))}</style>`;
   }).replace(/<noscript>\s*(<style>@font-face[^]*?<\/style>)\s*<\/noscript>/g, "$1");
 }
+// fonts.css do espelho do ar traz url('/<slug>/fonts/x.woff2') sem /p/ (404 no ar): vira relativo ao próprio CSS, que vive em <slug>/fonts/.
+export const woff2Relativo = (css) => css.replace(/url\((['"]?)\/(?!p\/)[a-z0-9-]+\/fonts\/([^/'")]+\.woff2)/gi, "url($1$2");

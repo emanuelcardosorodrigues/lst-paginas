@@ -6,7 +6,8 @@ import { execFileSync } from "node:child_process";
 import { checkSentinelaDir } from "./guard-sentinela.mjs";
 import { transform, transformTracker, stripTag, beaconCount, addBeacon } from "./gtm-to-sentinela.mjs";
 import { lerModo } from "./gtm-modo.mjs";
-import { localizarFontes, PADROES_GF } from "./fonts-locais.mjs";
+import { localizarFontes, PADROES_GF, woff2Relativo } from "./fonts-locais.mjs";
+import { woff2Quebrados } from "./woff2-existe.mjs";
 const MODO = lerModo();
 const SENTINELA_SLUGS = new Set(fs.readFileSync(path.resolve(import.meta.dirname, "../sentinela-slugs.list"), "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))); // com = GTM como espelhado/versionado (default); sem = remove GTM e escreve a tag
 console.log(`GTM_MODO=${MODO}`);
@@ -26,7 +27,8 @@ if (fs.existsSync(ov)) for (const s of fs.readdirSync(ov)) fs.cpSync(path.join(o
 // Google Fonts proibido: o espelho do ar ainda traz <link>/@import; troca por @font-face local (DESLIGAR=1 só para o controle negativo).
 if (!process.env.FONTES_LOCAIS_DESLIGAR) for (const n of fs.readdirSync(dist, { recursive: true })) {
   if (!/\.(html|css)$/.test(n)) continue;
-  const f = path.join(dist, n), t = fs.readFileSync(f, "utf8"), r = localizarFontes(t, n.endsWith(".css"));
+  const f = path.join(dist, n), t = fs.readFileSync(f, "utf8"); let r = localizarFontes(t, n.endsWith(".css"));
+  if (n.endsWith("fonts/fonts.css")) r = woff2Relativo(r);
   if (r !== t) fs.writeFileSync(f, r);
 }
 // ativos-d referencia assets na raiz (/ativos-d/...); aqui tudo vive sob /p/.
@@ -67,6 +69,8 @@ for (const h of htmls) {
 if (bad.length) { console.error("ABORTADO: " + (MODO === "sem" ? "GTM restante ou tag != 1: " : "tag Sentinela fora do esperado: ") + bad.join("; ")); process.exit(1); }
 const gf = fs.readdirSync(dist, { recursive: true }).filter((n) => /\.(html|css|js)$/.test(n) && PADROES_GF.some((p) => fs.readFileSync(path.join(dist, n), "utf8").includes(p)));
 if (gf.length) { console.error("ABORTADO: Google Fonts em dist: " + gf.join(", ")); process.exit(1); }
+const w2 = woff2Quebrados(dist);
+if (w2.length) { console.error("ABORTADO: woff2 inexistente em dist (404 no ar): " + w2.join("; ")); process.exit(1); }
 const slugs = fs.readdirSync(dist).filter((n) => fs.existsSync(path.join(dist, n, "index.html")));
 fs.writeFileSync(path.join(root, "slugs-todos.list"), slugs.sort().join("\n") + "\n");
 const sck = fs.readdirSync(extra).filter((s) => !s.startsWith("_")).sort(); // _fonts etc. = recursos compartilhados, não páginas
