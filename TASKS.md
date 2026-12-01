@@ -1,7 +1,7 @@
 # TASKS — lst-paginas
 
 Atualizado: 2026-12-01 · Sessão/WP: cptel-pv03 ingresso · Branch/commit: sentinela-tag-paginas
-Progresso: 100% · 2/2 WPs · próximo: confirmar domingo 20h × 19h30 da grade; Andrea autorizada? Thais viu?; foto de imprensa (Leandro); fontes woff2 locais; copy-check pv03 A6 (contar todo R$ 83 em .r83)
+Progresso: 100% · 2/2 WPs · próximo: fontes woff2 locais; copy-check pv03 A6 (contar todo R$ 83 em .r83)
 Verificar: local: node --test scripts/*.test.mjs
 
 ## Objetivo
