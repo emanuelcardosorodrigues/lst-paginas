@@ -1,14 +1,14 @@
 # TASKS — lst-paginas
 
-Atualizado: 2026-11-30 · Sessão/WP: cptel-aulas + 6 fichas de presença · Branch/commit: sentinela-tag-paginas
-Progresso: 90% · 1/2 WPs · próximo: tag cptel nas presenças; cptel-pel-pv01 (branch worktree-agent-a3025e9dfb6ba6099, 33fb7c2) aguarda short link e textos do Chefe
+Atualizado: 2026-12-01 · Sessão/WP: cptel-pv03 ingresso · Branch/commit: sentinela-tag-paginas
+Progresso: 90% · próximo: auditoria da pv03 (delta 6471fd8..HEAD); confirmar domingo 20h × 19h30 da grade; foto de imprensa (Leandro); fontes woff2 locais
 Verificar: local: node --test scripts/*.test.mjs
 
 ## Objetivo
 Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-paginas`. WP atual: PV do Curso Prático Transformando Excelência em Lucro (`/p/cptel-pv01`), no ar e indexável, com todos os slugs em 200.
 
 ## Estado agora
-- NO AR (w-lst-paginas 245f7f0c, 30/11, 85 slugs em 200): cptel-aulas + cptel-presenca-aula-01..06 com repasse ao CRM (auditoria LIMPO a899fb4e; rollback df3f6d85).
+- NO AR (w-lst-paginas a4372a5e, 01/12, 86 slugs em 200): cptel-pv03 ingresso (15 blocos, noindex, checkout cptel-tck-padrao, replay A, domingo 20h; copy-check `node scripts/cptel-pv03-copy-check.mjs` 0 ausentes); rollback 245f7f0c. Antes: cptel-aulas + presenças (auditoria LIMPO a899fb4e).
 - Antes: df3f6d85, 78 slugs: cptel-pv02 v2 (fotos das alunas, selo, logo Central, ícones DS v2, negrito, 'lucro é liberdade'; rollback d8ff7c74) (copy v5 literal, noindex, 13 imagens geradas, checkout cptel-tck-padrao). Rollback: e4c51236 (pv02 sem ajuste mobile); 48750166 (sem pv02). cptel-pv01 intacta; pv03 livre (404). Rollback: 6b9991b0 (antes do ingresso dourado e painel navy); 536d6e4c (pv01/02/03 antigas).
 - Auditoria: delta c949de9..HEAD (bônus, A4/A5, checkout, balde, fundo do hero, fonte, dock, depoimentos, ingresso, stack, favicon, selo) NÃO auditado; publicado antes por ordem do Chefe.
 
