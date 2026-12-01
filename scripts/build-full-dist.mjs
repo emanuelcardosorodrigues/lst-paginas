@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { checkSentinelaDir } from "./guard-sentinela.mjs";
 import { transform, transformTracker, stripTag, beaconCount, addBeacon } from "./gtm-to-sentinela.mjs";
 import { lerModo } from "./gtm-modo.mjs";
+import { localizarFontes, PADROES_GF } from "./fonts-locais.mjs";
 const MODO = lerModo();
 const SENTINELA_SLUGS = new Set(fs.readFileSync(path.resolve(import.meta.dirname, "../sentinela-slugs.list"), "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))); // com = GTM como espelhado/versionado (default); sem = remove GTM e escreve a tag
 console.log(`GTM_MODO=${MODO}`);
@@ -22,6 +23,12 @@ for (const s of fs.readdirSync(extra)) fs.cpSync(path.join(extra, s), path.join(
 // overrides/: arquivos que trocam o espelho do ar sem virar extra-page (não ligam o corretor de sck). Ex.: mockup.webp.
 const ov = path.join(root, "overrides");
 if (fs.existsSync(ov)) for (const s of fs.readdirSync(ov)) fs.cpSync(path.join(ov, s), path.join(dist, s), { recursive: true });
+// Google Fonts proibido: o espelho do ar ainda traz <link>/@import; troca por @font-face local (DESLIGAR=1 só para o controle negativo).
+if (!process.env.FONTES_LOCAIS_DESLIGAR) for (const n of fs.readdirSync(dist, { recursive: true })) {
+  if (!/\.(html|css)$/.test(n)) continue;
+  const f = path.join(dist, n), t = fs.readFileSync(f, "utf8"), r = localizarFontes(t, n.endsWith(".css"));
+  if (r !== t) fs.writeFileSync(f, r);
+}
 // ativos-d referencia assets na raiz (/ativos-d/...); aqui tudo vive sob /p/.
 const f = path.join(dist, "ativos-d/index.html");
 fs.writeFileSync(f, fs.readFileSync(f, "utf8").replaceAll('"/ativos-d/', '"/p/ativos-d/'));
@@ -58,6 +65,8 @@ for (const h of htmls) {
   if (MODO === "sem" && beaconCount(t) !== 1) bad.push(`${path.relative(dist, h)} sem beacon _abp (A/B), esperado 1, achou ${beaconCount(t)}`);
 }
 if (bad.length) { console.error("ABORTADO: " + (MODO === "sem" ? "GTM restante ou tag != 1: " : "tag Sentinela fora do esperado: ") + bad.join("; ")); process.exit(1); }
+const gf = fs.readdirSync(dist, { recursive: true }).filter((n) => /\.(html|css|js)$/.test(n) && PADROES_GF.some((p) => fs.readFileSync(path.join(dist, n), "utf8").includes(p)));
+if (gf.length) { console.error("ABORTADO: Google Fonts em dist: " + gf.join(", ")); process.exit(1); }
 const slugs = fs.readdirSync(dist).filter((n) => fs.existsSync(path.join(dist, n, "index.html")));
 fs.writeFileSync(path.join(root, "slugs-todos.list"), slugs.sort().join("\n") + "\n");
 const sck = fs.readdirSync(extra).filter((s) => !s.startsWith("_")).sort(); // _fonts etc. = recursos compartilhados, não páginas
