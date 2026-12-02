@@ -96,11 +96,10 @@ for (const root of roots) enqueue(new URL(`/p/${root}/`, origin));
 fs.rmSync(outputDir, { recursive: true, force: true });
 fs.mkdirSync(outputDir, { recursive: true });
 
-while (queue.length > 0) {
-  const { url, filePath } = queue.shift();
-  queued.delete(filePath);
-  if (fetched.has(filePath)) continue;
-
+// 16 downloads em paralelo (02/12: em série, ~13 min com rede lenta). "queued" nunca esvazia: evita baixar o mesmo arquivo 2x.
+let active = 0;
+async function mirrorOne({ url, filePath }) {
+  if (fetched.has(filePath)) return;
   const response = await fetchWithRetry(url);
   if (!response.ok) {
     // Keep the deployment faithful to production: some old HTML files still
@@ -108,7 +107,7 @@ while (queue.length > 0) {
     if (response.status === 404) {
       console.warn(`Asset opcional ausente em produção: ${url.pathname}`);
       fetched.add(filePath);
-      continue;
+      return;
     }
     throw new Error(`${response.status} ao espelhar ${url.pathname}`);
   }
@@ -122,6 +121,15 @@ while (queue.length > 0) {
     discoverUrls(url, buffer.toString("utf8"));
   }
 }
+async function worker() {
+  for (;;) {
+    const item = queue.shift();
+    if (!item) { if (active === 0) return; await new Promise((r) => setTimeout(r, 20)); continue; }
+    active += 1;
+    try { await mirrorOne(item); } finally { active -= 1; }
+  }
+}
+await Promise.all(Array.from({ length: 16 }, worker));
 
 fs.copyFileSync(path.resolve(import.meta.dirname, "../public/_headers"), path.join(outputDir, "_headers"));
 console.log(`Espelhados ${fetched.size} arquivos atuais em dist/.`);
