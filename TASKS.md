@@ -8,7 +8,8 @@ Verificar: local: node --test scripts/*.test.mjs
 Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-paginas`. WP atual: PV do Curso Prático Transformando Excelência em Lucro (`/p/cptel-pv01`), no ar e indexável, com todos os slugs em 200.
 
 ## Estado agora
-- NO AR (w-lst-paginas fef30a2e, 01/12): cptel-pel-pv01 publicada (87 slugs; deploy-full espera 60s antes do smoke, slug novo caía por 404 em cache); rollback fbaf81c8.
+- NO AR (w-lst-paginas 08dc0122, 02/12): cptel-pv03-teste-track (cópia da pv03, checkout pay.hub.la/OLiASrbAxBZwJpav7ErV direto; 88 slugs em 200).
+- Antes (w-lst-paginas fef30a2e, 01/12): cptel-pel-pv01 publicada (87 slugs; deploy-full espera 60s antes do smoke, slug novo caía por 404 em cache); rollback fbaf81c8.
 - Antes (fbaf81c8, 01/12): guard vTurb removido (exceção do Chefe: player pode puxar a fonte dele); rollback e0d2e5b5.
 - Antes (e0d2e5b5, 01/12): correções da auditoria — woff2 relativos + trava woff2-existe (198 woff2 em 200), guard do vTurb contra Google Fonts em runtime (19 páginas), .fin strong legível; rollback db2c9b74.
 - Antes (db2c9b74, 01/12): pv03 com 9 ajustes do Chefe (depoimentos no vão, desejos e stack em cartões, fotos dos cases, Elisa alinhada, sem cronômetro, ingresso no stack, números em ouro, 56 <strong> (10 do briefing + frases-chave); negrito no claro #8A5F00 por contraste — Chefe pode pedir Ouro puro); rollback 77dd5225.
