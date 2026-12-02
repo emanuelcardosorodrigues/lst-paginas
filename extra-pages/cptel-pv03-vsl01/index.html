@@ -28,6 +28,7 @@
 </script>
 <link rel="preload" as="font" type="font/woff2" href="fonts/bodoni-moda.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/inter-400.woff2" crossorigin><style>@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/bodoni-moda.woff2) format('woff2')}@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400 700;font-display:swap;src:url(fonts/bodoni-moda-italic.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-500.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-600.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-700.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-800.woff2) format('woff2')}/* vsl01: sem h1; player + botão do vTurb cabem na 1ª dobra (altura de tela manda na largura) */
 #topo .vsl{margin:12px auto 0}
+#topo .vsl .btn{margin:12px auto 0;width:100%}
 @media(max-width:899px){#topo .hphoto,#topo .htop{display:none}#topo .vsl{margin-top:0}}
 @media(min-width:900px){#topo vturb-smartplayer{margin-left:0!important}}
 .cptel-liberar-pv{display:none}
@@ -292,6 +293,12 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 @media (min-width:1100px){.nums{grid-template-columns:repeat(4,1fr);gap:28px}}
 @media (max-width:359px){.nums strong{font-size:23px}h1{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1!important;transform:none!important}}
+/* vsl01: sem barra fixa; botões com textura (relevo dourado) e brilho que passa */
+footer{padding-bottom:36px!important}
+.btn{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#FFCF5A 0%,#EBA719 52%,#C98A0C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.18),0 8px 24px rgba(235,167,25,.35)}
+.btn::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:btnBrilho 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes btnBrilho{0%,55%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.btn::after{animation:none;display:none}}
 </style>
 </head>
 <body>
@@ -313,7 +320,8 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <span class="plate"><img src="images/logo-cptel.webp" alt="Logo do Curso Prático Transformando Excelência em Lucro" width="340" height="240" fetchpriority="high"></span>
 </div>
 <div class="hphoto"><img src="images/leandro-retrato.webp" alt="Dr. Leandro Stecca, de blazer azul, sorrindo diante da parede da Simpla Odontologia" width="1000" height="1500" fetchpriority="high"></div>
-<div class="vsl"><vturb-smartplayer id="vid-6b10237f616992a20165391b" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/37201b92-a048-47c6-8ba2-e601346d2802/players/6b10237f616992a20165391b/v4/player.js", s.async=!0,document.head.appendChild(s); </script></div>
+<div class="vsl"><vturb-smartplayer id="vid-6b10237f616992a20165391b" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/37201b92-a048-47c6-8ba2-e601346d2802/players/6b10237f616992a20165391b/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+<a class="btn cptel-liberar-pv" href="https://leandrostecca.com.br/r/check/cptel-tck-padrao" data-gtm-id="cta-b01-video">QUERO MEU INGRESSO</a></div>
 </div></div>
 </section>
 
@@ -322,7 +330,7 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <div class="wrap">
 <ul class="logi">
 <li><svg class="ic"><use href="#i-cal"/></svg><span>De 11 a 15 de janeiro, mais a aula de domingo, 17/01</span></li>
-<li><svg class="ic"><use href="#i-clock"/></svg><span>Às <strong>20h, depois do último paciente.</strong> Domingo: 20h</span></li>
+<li><svg class="ic"><use href="#i-clock"/></svg><span>Segunda a sexta e domingo. <strong>Sempre às 20h.</strong></span></li>
 <li><svg class="ic"><use href="#i-lap"/></svg><span>Online e ao vivo, com o acesso no seu WhatsApp e no seu e-mail</span></li>
 <li><svg class="ic"><use href="#i-play"/></svg><span>Perdeu uma aula? O replay fica no ar até as 18h de domingo.</span></li>
 <li><svg class="ic"><use href="#i-shield"/></svg><span>Garantia incondicional de 7 dias</span></li>
@@ -542,7 +550,7 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <p>A tarefa de cada aula é feita ao vivo, junto com o Leandro, com os seus números na tela. É assim que você <strong>chega a domingo com o plano construído</strong> e os primeiros passos dados.</p>
 <p class="box">Se perder uma noite, o replay fica no ar até as 18h de domingo. <strong>Depois disso, sai do ar.</strong></p>
 <p class="box">Hoje o ingresso está no lote 2, por R$ 62.</p>
-<div class="btn-wrap"><a class="btn" href="#oferta" data-gtm-id="cta-b13-reserve">QUERO MEU INGRESSO</a></div>
+<div class="btn-wrap"><a class="btn" href="https://leandrostecca.com.br/r/check/cptel-tck-padrao" data-gtm-id="cta-b13-reserve">QUERO MEU INGRESSO</a></div>
 </div></div>
 </section>
 
@@ -571,7 +579,7 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <p style="margin-top:20px">Daqui a pouco tem mais um paciente sentado na sua cadeira. Você vai atender com a mesma Excelência de sempre. A pergunta é se, no fim do mês, <strong>essa Excelência vira lucro ou só cansaço</strong>.</p>
 <p>Você pode fechar esta página e seguir fazendo mais. Ou pode <strong>passar seis noites com o Leandro</strong>, fazendo a conta com os seus números, e chegar a domingo com o plano construído e os primeiros passos dados no seu consultório.</p>
 <p class="lin">De 11 a 15 de janeiro, às 20h, mais a aula de domingo. <strong>Lote 2, de R$ 697 por R$ 62</strong>, com garantia incondicional de 7 dias.</p>
-<div class="btn-wrap"><a class="btn" href="#oferta" data-gtm-id="cta-b15-fechamento">QUERO MEU INGRESSO</a></div>
+<div class="btn-wrap"><a class="btn" href="https://leandrostecca.com.br/r/check/cptel-tck-padrao" data-gtm-id="cta-b15-fechamento">QUERO MEU INGRESSO</a></div>
 </div></div></div>
 </section>
 <footer class="cptel-liberar-pv">
@@ -580,7 +588,6 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 <p><a href="https://leandrostecca.com.br/termos-de-uso" data-gtm-id="link-termos">Termos de uso</a> · <a href="https://leandrostecca.com.br/politica-de-privacidade" data-gtm-id="link-privacidade">Política de privacidade</a></p>
 </footer>
 
-<div class="bar" id="bar"><a class="btn" id="barBtn" href="#oferta" data-gtm-id="cta-barra-fixa">QUERO MEU INGRESSO</a></div>
 
 <!-- PIXEL_ID: pixel da Meta inativo (identificador pendente); nenhum script externo carregado -->
 <script defer src="/p/cptel-pv03-vsl01/t.js"></script>
@@ -600,24 +607,23 @@ if("IntersectionObserver" in window&&!reduce){
  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);io2.unobserve(e.target)}})},{threshold:.6});
  nums.forEach(function(e){io2.observe(e)});
 }else{rv.forEach(function(e){e.classList.add("in")})}
-/* barra fixa: some com o card na tela; depois do card, vai ao checkout */
-var bar=document.getElementById("bar"),bb=document.getElementById("barBtn"),card=document.getElementById("card"),pend=false;
-function upd(){pend=false;var r=card.getBoundingClientRect(),vh=innerHeight,on=r.top<vh&&r.bottom>0,past=r.bottom<=0;
- bar.classList.toggle("off",on||!card.offsetParent);bb.href=past?CHECK:"#oferta"}
-function req(){if(!pend){pend=true;requestAnimationFrame(upd)}}
-addEventListener("scroll",req,{passive:true});addEventListener("resize",req);upd();
 })();
 </script>
 <script>
 /* vsl01: logo + headline do vTurb + vídeo + botão revelado cabem na 1ª dobra. A headline vem do painel do vTurb e não é legível pelo DOM:
    altura dela = altura do player - vídeo (9:16). Trava após assentar, para o botão revelado não encolher o vídeo. */
 (function(){var p=document.querySelector("#topo vturb-smartplayer");if(!p||!window.ResizeObserver)return;
-var BTN=76,head=0,n=0,trava=false,t0=0;
+var b=document.querySelector("#topo .vsl .btn"),BTN=76,head=0,n=0,trava=false,t0=0;
 function fit(){var top=p.getBoundingClientRect().top+scrollY,w=Math.floor((innerHeight-top-head-BTN)*9/16);
-p.style.setProperty("max-width",(w<220?400:Math.min(400,w))+"px","important")} /* não cabe nem estreito: volta ao tamanho normal (rola) */
+var m=(w<220?400:Math.min(400,w))+"px";p.style.setProperty("max-width",m,"important");if(b)b.style.maxWidth=m} /* não cabe nem estreito: volta ao tamanho normal (rola) */
 new ResizeObserver(function(){if(trava)return;var e=Math.max(0,p.offsetHeight-p.offsetWidth*16/9);
 if(e>2&&!t0){t0=1;setTimeout(function(){trava=true},6000)}if(Math.abs(e-head)>2&&n++<12){head=e;fit()}}).observe(p);
 setTimeout(function(){trava=true},20000);addEventListener("resize",fit);fit()})();
+</script>
+<script>
+(function(){var b=document.querySelector("#topo .vsl .btn");if(!b||!window.MutationObserver)return;
+var mo=new MutationObserver(function(){if(!b.offsetParent)return;mo.disconnect();setTimeout(function(){var r=b.getBoundingClientRect(),d=r.bottom-innerHeight+16;
+if(d>0||r.top<0)scrollBy({top:r.top<0?r.top-16:d,behavior:"smooth"})},50)});mo.observe(b,{attributes:true})})();
 </script>
 </body>
 </html>
