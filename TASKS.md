@@ -1,6 +1,6 @@
 # TASKS — lst-paginas
 
-Atualizado: 2026-12-01 · Sessão/WP: cptel-pel-pv01 publicada · Branch/commit: sentinela-tag-paginas
+Atualizado: 2026-12-02 · Sessão/WP: cptel-pel-pv01 publicada · Branch/commit: sentinela-tag-paginas
 Progresso: 100% · 4/4 WPs · próximo: Chefe decide negritos extras da pv03 (56 <strong>, 10 do briefing); t.js 404 em 9 páginas
 Verificar: local: node --test scripts/*.test.mjs
 
@@ -8,6 +8,7 @@ Verificar: local: node --test scripts/*.test.mjs
 Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-paginas`. WP atual: PV do Curso Prático Transformando Excelência em Lucro (`/p/cptel-pv01`), no ar e indexável, com todos os slugs em 200.
 
 ## Estado agora
+- NO AR (02/12): cptel-pv03-vsl01 (cópia da pv03 + VSL vTurb no topo; resto da página só aparece quando o vTurb libera a class `cptel-liberar-pv`; 89 slugs).
 - NO AR (w-lst-paginas 08dc0122, 02/12): cptel-pv03-teste-track (cópia da pv03, checkout pay.hub.la/OLiASrbAxBZwJpav7ErV direto; 88 slugs em 200).
 - Antes (w-lst-paginas fef30a2e, 01/12): cptel-pel-pv01 publicada (87 slugs; deploy-full espera 60s antes do smoke, slug novo caía por 404 em cache); rollback fbaf81c8.
 - Antes (fbaf81c8, 01/12): guard vTurb removido (exceção do Chefe: player pode puxar a fonte dele); rollback e0d2e5b5.
