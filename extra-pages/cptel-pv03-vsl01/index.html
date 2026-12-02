@@ -26,7 +26,11 @@
 <script>
   window.__pageSlug="cptel-pv03-vsl01"; window.__cfg={consentBypass:true,workerRedirectPrefix:"/r/",externalCheckoutHosts:["l.leandrostecca.com.br","pay.hotmart.com"]}; window.__pending=window.__pending||[]; window.__pendingPush=function(p){try{window.__pending.push(p)}catch(e){}}; document.documentElement.className="js";
 </script>
-<link rel="preload" as="font" type="font/woff2" href="fonts/bodoni-moda.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/inter-400.woff2" crossorigin><style>@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/bodoni-moda.woff2) format('woff2')}@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400 700;font-display:swap;src:url(fonts/bodoni-moda-italic.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-500.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-600.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-700.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-800.woff2) format('woff2')}.cptel-liberar-pv{display:none}
+<link rel="preload" as="font" type="font/woff2" href="fonts/bodoni-moda.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/inter-400.woff2" crossorigin><style>@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/bodoni-moda.woff2) format('woff2')}@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400 700;font-display:swap;src:url(fonts/bodoni-moda-italic.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-500.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-600.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-700.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-800.woff2) format('woff2')}/* vsl01: sem h1; player + botão do vTurb cabem na 1ª dobra (altura de tela manda na largura) */
+#topo .vsl{margin:12px auto 0}
+@media(max-width:899px){#topo .hphoto{display:none}#topo .htop{justify-content:center}#topo .selo{margin:10px auto 0}}
+@media(min-width:900px){#topo vturb-smartplayer{margin-left:0!important}}
+.cptel-liberar-pv{display:none}
 </style>
 <style>
 :root{
@@ -310,12 +314,7 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
 </div>
 <div class="hphoto"><img src="images/leandro-retrato.webp" alt="Dr. Leandro Stecca, de blazer azul, sorrindo diante da parede da Simpla Odontologia" width="1000" height="1500" fetchpriority="high"></div>
 <p class="selo">Online e ao vivo · 6 aulas</p>
-<p class="evento">Curso Prático Transformando Excelência em Lucro</p>
-<div id="promessa">
-<h1>Em 6 aulas, construa e dê os primeiros passos no plano que vai colocar <strong class="hl">R$&nbsp;100 mil por mês</strong> no seu consultório</h1>
-<p class="sub">Sem nenhuma cadeira a mais. Com o Dr. Leandro Stecca, dentista com quase 30 anos de clínica, e <strong>uma tarefa feita no seu consultório ao fim de cada aula</strong>.</p>
-</div>
-<div class="vsl" style="margin:24px auto 0;max-width:400px"><vturb-smartplayer id="vid-6b10237f616992a20165391b" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/37201b92-a048-47c6-8ba2-e601346d2802/players/6b10237f616992a20165391b/v4/player.js", s.async=!0,document.head.appendChild(s); </script></div>
+<div class="vsl"><vturb-smartplayer id="vid-6b10237f616992a20165391b" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/37201b92-a048-47c6-8ba2-e601346d2802/players/6b10237f616992a20165391b/v4/player.js", s.async=!0,document.head.appendChild(s); </script></div>
 </div></div>
 </section>
 
@@ -609,6 +608,17 @@ function upd(){pend=false;var r=card.getBoundingClientRect(),vh=innerHeight,on=r
 function req(){if(!pend){pend=true;requestAnimationFrame(upd)}}
 addEventListener("scroll",req,{passive:true});addEventListener("resize",req);upd();
 })();
+</script>
+<script>
+/* vsl01: logo + headline do vTurb + vídeo + botão revelado cabem na 1ª dobra. A headline vem do painel do vTurb e não é legível pelo DOM:
+   altura dela = altura do player - vídeo (9:16). Trava após assentar, para o botão revelado não encolher o vídeo. */
+(function(){var p=document.querySelector("#topo vturb-smartplayer");if(!p||!window.ResizeObserver)return;
+var BTN=76,head=0,n=0,trava=false,t0=0;
+function fit(){var top=p.getBoundingClientRect().top+scrollY,w=Math.floor((innerHeight-top-head-BTN)*9/16);
+p.style.setProperty("max-width",(w<220?400:Math.min(400,w))+"px","important")} /* não cabe nem estreito: volta ao tamanho normal (rola) */
+new ResizeObserver(function(){if(trava)return;var e=Math.max(0,p.offsetHeight-p.offsetWidth*16/9);
+if(e>2&&!t0){t0=1;setTimeout(function(){trava=true},6000)}if(Math.abs(e-head)>2&&n++<12){head=e;fit()}}).observe(p);
+setTimeout(function(){trava=true},20000);addEventListener("resize",fit);fit()})();
 </script>
 </body>
 </html>
