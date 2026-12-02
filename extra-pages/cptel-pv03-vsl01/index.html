@@ -582,7 +582,7 @@ footer{padding-bottom:36px!important}
 <div class="btn-wrap"><a class="btn" href="https://leandrostecca.com.br/r/check/cptel-tck-padrao" data-gtm-id="cta-b15-fechamento">QUERO MEU INGRESSO</a></div>
 </div></div></div>
 </section>
-<footer class="cptel-liberar-pv">
+<footer>
 <p>Curso Prático Transformando Excelência em Lucro · Dr. Leandro Stecca</p>
 <p class="sf">Faturamento é vaidade, lucro é liberdade.</p>
 <p><a href="https://leandrostecca.com.br/termos-de-uso" data-gtm-id="link-termos">Termos de uso</a> · <a href="https://leandrostecca.com.br/politica-de-privacidade" data-gtm-id="link-privacidade">Política de privacidade</a></p>
@@ -608,17 +608,6 @@ if("IntersectionObserver" in window&&!reduce){
  nums.forEach(function(e){io2.observe(e)});
 }else{rv.forEach(function(e){e.classList.add("in")})}
 })();
-</script>
-<script>
-/* vsl01: logo + headline do vTurb + vídeo + botão revelado cabem na 1ª dobra. A headline vem do painel do vTurb e não é legível pelo DOM:
-   altura dela = altura do player - vídeo (9:16). Trava após assentar, para o botão revelado não encolher o vídeo. */
-(function(){var p=document.querySelector("#topo vturb-smartplayer");if(!p||!window.ResizeObserver)return;
-var b=document.querySelector("#topo .vsl .btn"),BTN=76,head=0,n=0,trava=false,t0=0;
-function fit(){var top=p.getBoundingClientRect().top+scrollY,w=Math.floor((innerHeight-top-head-BTN)*9/16);
-var m=(w<220?400:Math.min(400,w))+"px";p.style.setProperty("max-width",m,"important");if(b)b.style.maxWidth=m} /* não cabe nem estreito: volta ao tamanho normal (rola) */
-new ResizeObserver(function(){if(trava)return;var e=Math.max(0,p.offsetHeight-p.offsetWidth*16/9);
-if(e>2&&!t0){t0=1;setTimeout(function(){trava=true},6000)}if(Math.abs(e-head)>2&&n++<12){head=e;fit()}}).observe(p);
-setTimeout(function(){trava=true},20000);addEventListener("resize",fit);fit()})();
 </script>
 <script>
 (function(){var b=document.querySelector("#topo .vsl .btn");if(!b||!window.MutationObserver)return;
