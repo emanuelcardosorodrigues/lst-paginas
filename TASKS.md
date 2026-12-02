@@ -1,7 +1,7 @@
 # TASKS — lst-paginas
 
-Atualizado: 2026-12-02 · Sessão/WP: cptel-pel-pv01 publicada · Branch/commit: sentinela-tag-paginas
-Progresso: 100% · 4/4 WPs · próximo: Chefe decide negritos extras da pv03 (56 <strong>, 10 do briefing); t.js 404 em 9 páginas
+Atualizado: 2026-12-02 · Sessão/WP: cptel-pv03-vsl01 no ar (1ba6dc2e) · Branch/commit: sentinela-tag-paginas
+Progresso: 100% · próximo: Chefe testa vsl01 no celular (VSL nova, botão dentro do vTurb, auto-scroll do vTurb desligado); negritos extras da pv03; t.js 404 em 9 páginas
 Verificar: local: node --test scripts/*.test.mjs
 
 ## Objetivo
@@ -36,7 +36,7 @@ Manter todas as páginas `leandrostecca.com.br/p/*` no Worker único `w-lst-pagi
 
 ## Pendente (em ordem)
 00. Auditorias 01/12: fontes NAO_LIMPO (5888bae) e pv03 NAO_LIMPO (3ce8fa1c) → correções no ar e0d2e5b5 → reauditoria do delta LIMPO (5a0e891, ciclo 1; 194 woff2 em 200, guard vTurb provado em 7 páginas). Aberto p/ Chefe: manter os 46 negritos extras da pv03 ou deixar só os 10 do briefing. Fora do delta: `t.js` 404 em col-pvia01, dpl-pv02, lps-pv01, lps-pvia02, pda-pv01, plo-pv01* (9 páginas). Guard vTurb removido por exceção do Chefe (01/12).
-0. Chefe: criar short links `cptel-aula01..06-youtube` e `cptel-grupo-ficha` (fim da ficha /q/cptel-pel); apagar perfis Chromium `~/snap/chromium/common/{cptel-*,aud-pel-*}`; colar PREVIEW_EMAILS e PROGRAMA_URL em cptel-aulas; youtubeId de cada aula só no dia.
+0. Chefe: faxina do Chromium de teste (hook barra rm do agente): `cd ~/snap/chromium/common && rm -rf audc3 aud-pel-1655837 audtmp cptel-fix-a1 cptel-pel-fork cptel-prof cptel-prof2 cptel-prof3 cptel-prof360 pf2637894 pfhero_out shot shotprof vslpage *.png *.html`. Criar short links `cptel-aula01..06-youtube` e `cptel-grupo-ficha` (fim da ficha /q/cptel-pel); apagar perfis Chromium `~/snap/chromium/common/{cptel-*,aud-pel-*}`; colar PREVIEW_EMAILS e PROGRAMA_URL em cptel-aulas; youtubeId de cada aula só no dia.
 1. cptel-pv01/02: FAQ completa (Chefe).
 2. cptel-pv02 (dono): vídeos de Elisa, Andrea, Fabiana, Nadja; logo negativo; tela da Central; termos/privacidade; horário do domingo; og.jpg sem logo; 78% a confirmar; tirar noindex. Auditoria 30/11 (baixo, abertos): logo 157 KB, bonus-* sem desfoque, HTML/a11y (eyebrow h2); auditoria v2 LIMPO 30/11, baixos: negrito em 5 textos de 2 linhas, linha 560 sem negrito em 360px, selo diz "RISCO ZERO" (Chefe confirma), sem srcset, dobra 10 com fotos da PV01.
 3. pel-pv01: autorização dos alunos, contrato da garantia, valores do stack (inventados), direitos de prints de terceiros; tirar noindex só depois — Chefe.
