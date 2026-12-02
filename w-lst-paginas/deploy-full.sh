@@ -22,25 +22,29 @@ for s in col-pvia07 col-pvia07-ck-hba col-pvia-frufru01 col-pvia-frufru02 col-in
 [ "$miss" = 0 ] || { echo "ABORTADO: inventário incompleto"; exit 1; }
 # Cada slug em 4 formas (o Meta sempre anexa ?fbclid): exige 200 e no máx. 1 redirect. UA de navegador real.
 UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
-chk() { local bad=0 r s q; for s in $(cat ../slugs-todos.list); do
-  for q in "?h=$RANDOM" "?fbclid=x$RANDOM" "?utm_source=a&utm_content=b$RANDOM" "/?fbclid=x$RANDOM"; do
-    r=$(curl -sL --max-redirs 5 -A "$UA" -o /dev/null -w "%{http_code} %{num_redirects}" "$O/p/$s$q" || true)
-    [ "${r% *}" = 200 ] && [ "${r#* }" -le 1 ] || { echo "  $s$q -> $r"; bad=$((bad+1)); }; done; done; return $((bad>0)); }
+# 16 slugs em paralelo (02/12: em série levava ~20 min com rede lenta); mesma cobertura.
+chk1() { local bad=0 r q s=$1; for q in "?h=$RANDOM" "?fbclid=x$RANDOM" "?utm_source=a&utm_content=b$RANDOM" "/?fbclid=x$RANDOM"; do
+    r=$(curl -sL --max-time 30 --max-redirs 5 -A "$UA" -o /dev/null -w "%{http_code} %{num_redirects}" "$O/p/$s$q" || true)
+    [ "${r% *}" = 200 ] && [ "${r#* }" -le 1 ] || { echo "  $s$q -> $r"; bad=$((bad+1)); }; done; return $((bad>0)); }
+export -f chk1; export O UA
+chk() { xargs -P 16 -I{} bash -c 'chk1 "$1"' _ {} < ../slugs-todos.list; }
 # Sentinela: cada slug em 200 precisa ter a tag UMA vez (0 = não injetou, >1 = duplicou). Só relata; rollback é só para slug caído.
 # Também conta GTM/Stape (g). sem: g tem que ser 0. com: g só é impresso; falha se o slug tinha GTM antes (arquivo $GTM0) e agora tem 0.
 GTM0=$(mktemp)
-chktag() { local bad=0 n g s body p; for s in $(cat ../slugs-todos.list); do
-  body=$(curl -sL -A "$UA" "$O/p/$s/?h=$RANDOM")
+chktag1() { local bad=0 n g t w b body s=$1; set -- "$2"
+  body=$(curl -sL --max-time 30 -A "$UA" "$O/p/$s/?h=$RANDOM")
   n=$(printf '%s' "$body" | grep -o '/api/t/tracker.js' | wc -l)
   g=$(printf '%s\n' "$body" | grep -Eci 'googletagmanager.com|gtm.start|ts.leandrostecca.com.br' || true)
   [ "$MODO" = com ] && echo "  $s tag x$n gtm x$g"
   if [ "${1:-}" = antes ]; then [ "$g" = 0 ] || echo "$s" >> "$GTM0"; fi
-  if [ "$MODO" = com ]; then t=$(printf '%s' "$body" | grep -o 'track.leandrostecca.com.br' | wc -l); w=0; grep -qx "$s" ../sentinela-slugs.list && w=1; [ "$t" = "$w" ] && [ "$n" = "$w" ] || { echo "  FALHA $s track.leandrostecca x$t (esperado $w)"; bad=$((bad+1)); continue; }
-  else [ "$n" = 1 ] || { echo "  FALHA $s tag x$n"; bad=$((bad+1)); continue; }; fi
+  if [ "$MODO" = com ]; then t=$(printf '%s' "$body" | grep -o 'track.leandrostecca.com.br' | wc -l); w=0; grep -qx "$s" ../sentinela-slugs.list && w=1; [ "$t" = "$w" ] && [ "$n" = "$w" ] || { echo "  FALHA $s track.leandrostecca x$t (esperado $w)"; return 1; }
+  else [ "$n" = 1 ] || { echo "  FALHA $s tag x$n"; return 1; }; fi
   if [ "$MODO" = sem ]; then b=$(printf '%s' "$body" | grep -o '/r/i?p=' | wc -l); [ "$b" = 1 ] || { echo "  FALHA $s beacon A/B x$b (esperado 1)"; bad=$((bad+1)); }; fi
   if [ "$MODO" = sem ]; then [ "$g" = 0 ] || { echo "  FALHA $s gtm x$g"; bad=$((bad+1)); }
   elif [ "${1:-}" = depois ] && [ "$g" = 0 ] && grep -qx "$s" "$GTM0"; then echo "  FALHA $s tinha GTM e ficou com 0"; bad=$((bad+1)); fi
-  done; return $((bad>0)); }
+  return $((bad>0)); }
+export -f chktag1; export MODO GTM0
+chktag() { xargs -P 16 -I{} bash -c 'chktag1 "$1" "$2"' _ {} "${1:-}" < ../slugs-todos.list; }
 npx wrangler deploy --dry-run --assets ../dist >/dev/null
 echo "ANTES (não-200 listados):"; chk || true
 echo "ANTES, tag (informativo):"; chktag antes || true
