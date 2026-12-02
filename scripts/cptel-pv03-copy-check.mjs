@@ -31,6 +31,8 @@ for (let line of sec.split("\n")) {
   line = line.replace("lucro é sanidade", "lucro é liberdade");
   // Chefe, 01/12: domingo as 20h
   line = line.replace("horário A DEFINIR", "20h");
+  // Chefe, 02/12: horário do card = "Segunda a sexta e domingo. Sempre às 20h."
+  if (/^Às 20h, depois do último paciente\. Domingo: 20h$/.test(line.replace(/^[^À]*/, ""))) line = "Segunda a sexta e domingo. Sempre às 20h.";
   // Chefe, 01/12: gravacao = versao A (replay ate 18h de domingo) no card
   if (/^✔ Gravação: linha da versão/.test(line)) line = "Perdeu uma aula? O replay fica no ar até as 18h de domingo.";
   const cap = line.match(/^\[PRINT REAL[^\]]*\] Legenda: (.*)$/); if (cap) line = cap[1];
